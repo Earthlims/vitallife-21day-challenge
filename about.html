@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About the Programme — VitalLife 21-Day Challenge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media(min-width: 768px) {
+      .timeline-row { grid-template-columns: repeat(3, 1fr); }
+    }
+    .session-table { width:100%; border-collapse:collapse; font-size:0.875rem; }
+    .session-table th { text-align:left; padding:10px 12px; background:var(--bg); color:var(--text-2); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; border-bottom:2px solid var(--border); }
+    .session-table td { padding:12px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+    .session-table tr:last-child td { border-bottom:none; }
+    .session-table tbody tr:hover td { background: rgba(201,168,76,0.04); }
+    .points-table { width:100%; border-collapse:collapse; font-size:0.875rem; }
+    .points-table th { text-align:left; padding:10px 12px; background:var(--bg); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2); border-bottom:2px solid var(--border); }
+    .points-table td { padding:12px 12px; border-bottom:1px solid var(--border); }
+    .points-table tr:last-child td { border-bottom:none; }
+    .badge-list { display:flex; flex-direction:column; gap:14px; }
+    .badge-item { display:flex; align-items:center; gap:12px; }
+    .badge-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .contact-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media(min-width:640px) { .contact-grid { grid-template-columns:repeat(3,1fr); } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <img src="assets/images/logo.svg" alt="VitalLife" style="height:32px;">
+    </a>
+    <ul class="navbar-links" id="nav-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="register.html" class="btn btn-primary btn-sm">Register Free</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="section" style="background:var(--bg); padding-top:120px;">
+  <div class="container" style="max-width:760px; text-align:center;">
+    <div style="display:flex; justify-content:center; margin-bottom:24px;">
+      <img src="assets/images/logo.svg" alt="VitalLife" style="height:52px;">
+    </div>
+    <div class="badge badge-gold-outline reveal" style="margin-bottom:16px; display:inline-block;" data-th="เกี่ยวกับโปรแกรม" data-en="About the Programme">About the Programme</div>
+    <h1 class="reveal" data-th="21-Day Longevity Challenge" data-en="21-Day Longevity Challenge">21-Day Longevity Challenge</h1>
+    <p class="reveal" style="font-size:1.1rem; color:var(--text-2); margin:16px 0 32px;" data-th="A Special Online Challenge Campaign Designed By VitalLife For Everyone Who Wants To Start Adopting Longevity" data-en="A Special Online Challenge Campaign Designed By VitalLife For Everyone Who Wants To Start Adopting Longevity">A Special Online Challenge Campaign Designed By VitalLife For Everyone Who Wants To Start Adopting Longevity</p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;" class="reveal">
+      <span class="trust-pill" data-th="✅ ฟรี 100%" data-en="✅ 100% Free">✅ 100% Free</span>
+      <span class="trust-pill" data-th="👨‍⚕️ นำโดยแพทย์" data-en="👨‍⚕️ Doctor-Led">👨‍⚕️ Doctor-Led</span>
+      <span class="trust-pill" data-th="🔬 อ้างอิงงานวิจัย" data-en="🔬 Science-Backed">🔬 Science-Backed</span>
+      <span class="trust-pill" data-th="🤝 พลังชุมชน" data-en="🤝 Community-Powered">🤝 Community-Powered</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHAT IS THIS PROGRAM ==================== -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div style="max-width:700px; margin:0 auto; text-align:center;">
+      <h2 class="reveal" style="margin-bottom:16px;" data-th="โปรแกรมนี้คืออะไร?" data-en="What Is This Programme?">What Is This Programme?</h2>
+      <p class="reveal" style="font-size:1rem; color:var(--text-2); margin-bottom:32px;" data-th="21-day longevity programme by VitalLife ที่อ้างอิงหลักการ Lifestyle Medicine โปรแกรมนี้ประกอบด้วยนิสัยประจำวันที่ทำได้จริง ไม่ต้องใช้อุปกรณ์หรืออาหารเสริม พร้อมรางวัลสำหรับผู้ที่มีส่วนร่วมและผ่านความท้าทาย" data-en="21-day longevity programme by VitalLife, grounded in lifestyle medicine. The program offers daily, actionable habits that require no equipment or supplements. With exciting rewards for those who stay active and complete the challenge.">21-day longevity programme by VitalLife, grounded in lifestyle medicine. The program offers daily, actionable habits that require no equipment or supplements. With exciting rewards for those who stay active and complete the challenge.</p>
+    </div>
+
+    <div class="grid-4 reveal" style="--grid-cols:2; display:grid; grid-template-columns:repeat(2,1fr); gap:16px; max-width:800px; margin:0 auto;">
+      <div class="card">
+        <div style="margin-bottom:10px;"><i data-lucide="target" style="width:24px;height:24px;color:var(--gold);"></i></div>
+        <h4 style="margin-bottom:6px;" data-th="ภารกิจรายวัน" data-en="Daily Missions">Daily Missions</h4>
+        <p style="font-size:0.82rem; color:var(--text-2);" data-th="21 ภารกิจที่ออกแบบโดยแพทย์ ใช้เวลาเพียง 15 นาทีต่อวัน" data-en="21 doctor-designed missions, only 15 minutes per day">21 doctor-designed missions, only 15 minutes per day</p>
+      </div>
+      <div class="card">
+        <div style="margin-bottom:10px;"><i data-lucide="trophy" style="width:24px;height:24px;color:var(--gold);"></i></div>
+        <h4 style="margin-bottom:6px;" data-th="รางวัลจริง" data-en="Real Rewards">Real Rewards</h4>
+        <p style="font-size:0.82rem; color:var(--text-2);" data-th="ทำสำเร็จ ≥14/21 ภารกิจ เพื่อคว้ารางวัลมูลค่าสูง" data-en="Complete ≥14/21 missions to unlock high-value prizes">Complete ≥14/21 missions to unlock high-value prizes</p>
+      </div>
+      <div class="card">
+        <div style="margin-bottom:10px;"><i data-lucide="stethoscope" style="width:24px;height:24px;color:var(--gold);"></i></div>
+        <h4 style="margin-bottom:6px;" data-th="Live Sessions กับแพทย์" data-en="Doctor Live Sessions">Doctor Live Sessions</h4>
+        <p style="font-size:0.82rem; color:var(--text-2);" data-th="6 sessions Zoom ถ่ายทอดสด พร้อมถาม-ตอบกับทีมแพทย์ VitalLife" data-en="6 live Zoom sessions with Q&A from the VitalLife doctor team">6 live Zoom sessions with Q&A from the VitalLife doctor team</p>
+      </div>
+      <div class="card">
+        <div style="margin-bottom:10px;"><i data-lucide="users" style="width:24px;height:24px;color:var(--gold);"></i></div>
+        <h4 style="margin-bottom:6px;" data-th="ชุมชน Facebook" data-en="Facebook Community">Facebook Community</h4>
+        <p style="font-size:0.82rem; color:var(--text-2);" data-th="กลุ่ม Facebook ที่มีแพทย์ตอบคำถามตลอด 21 วัน" data-en="Facebook group with doctors answering questions throughout 21 days">Facebook group with doctors answering questions throughout 21 days</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BACKED BY VITALLIFE + 6 PILLARS ==================== -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div style="max-width:700px; margin:0 auto 48px; text-align:center;">
+      <h2 class="reveal" data-th="สนับสนุนโดย VitalLife" data-en="Backed by VitalLife">Backed by VitalLife</h2>
+      <p class="reveal" style="color:var(--text-2); margin-top:12px;" data-th="VitalLife คือศูนย์ดูแลสุขภาพเชิงป้องกันชั้นนำที่เชื่อในการสร้างสุขภาพที่ยั่งยืนผ่าน 6 เสาหลักของ Lifestyle Medicine" data-en="VitalLife is a leading preventive health clinic that believes in building lasting health through the 6 Pillars of Lifestyle Medicine.">VitalLife is a leading preventive health clinic that believes in building lasting health through the 6 Pillars of Lifestyle Medicine.</p>
+    </div>
+
+    <h3 class="reveal" style="text-align:center; margin-bottom:24px;" data-th="6 เสาหลัก Lifestyle Medicine" data-en="6 Pillars of Lifestyle Medicine">6 Pillars of Lifestyle Medicine</h3>
+    <div class="grid-3 reveal">
+      <div class="pillar-card">
+        <div class="pillar-icon-wrap" style="background:var(--sleep-bg);display:flex;align-items:center;justify-content:center;"><i data-lucide="moon" style="width:26px;height:26px;color:var(--sleep);"></i></div>
+        <h4 data-th="การนอนหลับ & ฟื้นฟู" data-en="Sleep & Recovery">Sleep & Recovery</h4>
+        <p data-th="ปรับปรุงคุณภาพและระยะเวลาการนอนหลับ เพื่อให้ร่างกายฟื้นตัวอย่างสมบูรณ์" data-en="Optimise sleep quality and duration for complete physical and mental recovery.">Optimise sleep quality and duration for complete physical and mental recovery.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon-wrap" style="background:var(--nutrition-bg);display:flex;align-items:center;justify-content:center;"><i data-lucide="leaf" style="width:26px;height:26px;color:var(--nutrition);"></i></div>
+        <h4 data-th="โภชนาการ" data-en="Nutrition">Nutrition</h4>
+        <p data-th="อาหารที่ดีคือยาที่ดีที่สุด เรียนรู้การกินเพื่อสุขภาพที่ยั่งยืน ไม่ใช่การอดอาหาร" data-en="Real food as medicine. Learn sustainable eating patterns, not restrictive diets.">Real food as medicine. Learn sustainable eating patterns, not restrictive diets.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon-wrap" style="background:var(--movement-bg);display:flex;align-items:center;justify-content:center;"><i data-lucide="zap" style="width:26px;height:26px;color:var(--movement);"></i></div>
+        <h4 data-th="การออกกำลังกาย" data-en="Movement">Movement</h4>
+        <p data-th="เดิน ยืด วิ่ง หรือยกน้ำหนัก ทุกการเคลื่อนไหวนับ และสร้างชีวิตที่แข็งแรงขึ้น" data-en="Walk, stretch, run, or lift — every movement counts toward a stronger life.">Walk, stretch, run, or lift — every movement counts toward a stronger life.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon-wrap" style="background:var(--stress-bg);display:flex;align-items:center;justify-content:center;"><i data-lucide="wind" style="width:26px;height:26px;color:var(--stress);"></i></div>
+        <h4 data-th="การจัดการความเครียด" data-en="Stress Management">Stress Management</h4>
+        <p data-th="เทคนิคการหายใจ สมาธิ และการฝึกสติ เพื่อลดความเครียดเรื้อรังที่ทำลายสุขภาพ" data-en="Breathing, mindfulness, and stress-reduction techniques that protect your health long-term.">Breathing, mindfulness, and stress-reduction techniques that protect your health long-term.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon-wrap" style="background:var(--connection-bg);display:flex;align-items:center;justify-content:center;"><i data-lucide="users" style="width:26px;height:26px;color:var(--connection);"></i></div>
+        <h4 data-th="ความสัมพันธ์ทางสังคม" data-en="Social Connection">Social Connection</h4>
+        <p data-th="ความสัมพันธ์ที่ดีกับผู้อื่นคือปัจจัยหนึ่งของการมีอายุยืนที่ถูกมองข้ามมากที่สุด" data-en="Meaningful relationships are one of the most overlooked longevity factors.">Meaningful relationships are one of the most overlooked longevity factors.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon-wrap" style="background:var(--mindset-bg);display:flex;align-items:center;justify-content:center;"><i data-lucide="brain" style="width:26px;height:26px;color:var(--mindset);"></i></div>
+        <h4 data-th="สุขภาพสมองและจิตใจ" data-en="Cognitive Health">Cognitive Health</h4>
+        <p data-th="ฝึกสมอง เรียนรู้สิ่งใหม่ และดูแลสุขภาพจิตใจให้แข็งแกร่งไปพร้อมกับร่างกาย" data-en="Train your brain, learn new things, and care for your mental wellbeing alongside your body.">Train your brain, learn new things, and care for your mental wellbeing alongside your body.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3-WEEK JOURNEY ==================== -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <h2 class="reveal" style="text-align:center; margin-bottom:40px;" data-th="การเดินทาง 3 สัปดาห์" data-en="The 3-Week Journey">The 3-Week Journey</h2>
+    <div class="timeline-row">
+
+      <!-- Week 1 -->
+      <div class="card reveal" style="border-top:4px solid var(--gold); text-align:center;">
+        <div style="width:48px; height:48px; background:var(--gold); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; margin:0 auto 16px;">1</div>
+        <span class="badge badge-gold-outline" style="margin-bottom:12px; display:inline-block;" data-th="รีเซ็ต" data-en="Reset">Reset</span>
+        <h3 style="margin-bottom:8px;" data-th="สัปดาห์ที่ 1: รีเซ็ต" data-en="Week 1: Reset">Week 1: Reset</h3>
+        <p style="font-size:0.82rem; color:var(--text-2); margin-bottom:16px;" data-th="วัดค่าพื้นฐาน ตั้งเป้าการนอน กินโปรตีน เดินตอนเช้า และเริ่มต้นด้วย 5 สีผัก" data-en="Measure your baseline, fix your sleep window, add protein, take morning walks, and eat 5-colour meals.">Measure your baseline, fix your sleep window, add protein, take morning walks, and eat 5-colour meals.</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+          <span class="tag tag-sleep" data-th="การนอน" data-en="Sleep">Sleep</span>
+          <span class="tag tag-nutrition" data-th="โภชนาการ" data-en="Nutrition">Nutrition</span>
+          <span class="tag tag-movement" data-th="ออกกำลังกาย" data-en="Movement">Movement</span>
+        </div>
+      </div>
+
+      <!-- Week 2 -->
+      <div class="card reveal" style="border-top:4px solid var(--nutrition); text-align:center;">
+        <div style="width:48px; height:48px; background:var(--nutrition); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; margin:0 auto 16px;">2</div>
+        <span class="badge" style="background:var(--nutrition-bg); color:var(--nutrition); margin-bottom:12px; display:inline-block;" data-th="พัฒนา" data-en="Build">Build</span>
+        <h3 style="margin-bottom:8px;" data-th="สัปดาห์ที่ 2: พัฒนา" data-en="Week 2: Build">Week 2: Build</h3>
+        <p style="font-size:0.82rem; color:var(--text-2); margin-bottom:16px;" data-th="Intermittent Fasting 12:12→14:10 ฝึกยกน้ำหนัก Zone 2 Cardio และดูแลสุขภาพลำไส้" data-en="Intermittent Fasting 12:12→14:10, resistance training, Zone 2 Cardio, and gut health.">Intermittent Fasting 12:12→14:10, resistance training, Zone 2 Cardio, and gut health.</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+          <span class="tag tag-nutrition" data-th="อดอาหารสลับ" data-en="Fasting">Fasting</span>
+          <span class="tag tag-movement" data-th="ออกกำลังกาย" data-en="Movement">Movement</span>
+        </div>
+      </div>
+
+      <!-- Week 3 -->
+      <div class="card reveal" style="border-top:4px solid var(--mindset); text-align:center;">
+        <div style="width:48px; height:48px; background:var(--mindset); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; margin:0 auto 16px;">3</div>
+        <span class="badge" style="background:var(--mindset-bg); color:var(--mindset); margin-bottom:12px; display:inline-block;" data-th="ปักหลัก" data-en="Lock In">Lock In</span>
+        <h3 style="margin-bottom:8px;" data-th="สัปดาห์ที่ 3: ปักหลัก" data-en="Week 3: Lock In">Week 3: Lock In</h3>
+        <p style="font-size:0.82rem; color:var(--text-2); margin-bottom:16px;" data-th="ความท้าทายด้านสมอง ความสัมพันธ์ทางสังคม อัพเกรดการอดอาหาร และประเมินผลครั้งสุดท้าย" data-en="Cognitive challenges, social connection, fasting upgrade, and the final assessment with your personal longevity roadmap.">Cognitive challenges, social connection, fasting upgrade, and the final assessment with your personal longevity roadmap.</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+          <span class="tag tag-mindset" data-th="สมอง" data-en="Mindset">Mindset</span>
+          <span class="tag tag-connection" data-th="สังคม" data-en="Connection">Connection</span>
+          <span class="tag tag-stress" data-th="สติ" data-en="Mindfulness">Mindfulness</span>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center; font-size:0.82rem; color:var(--text-2); margin-top:24px;" data-th="&ldquo;Build lasting longevity habits that go beyond Day 21 into a real habit.&rdquo;" data-en="&ldquo;Build lasting longevity habits that go beyond Day 21 into a real habit.&rdquo;">"Build lasting longevity habits that go beyond Day 21 into a real habit."</p>
+  </div>
+</section>
+
+<!-- ==================== HOW DOCTOR SESSIONS WORK ==================== -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <h2 class="reveal" style="text-align:center; margin-bottom:12px;" data-th="Live Sessions กับแพทย์ทำงานอย่างไร?" data-en="How Doctor Live Sessions Work">How Doctor Live Sessions Work</h2>
+    <p class="reveal" style="text-align:center; color:var(--text-2); margin-bottom:32px;" data-th="ทุกเซสชั่นเป็น Zoom 45 นาที ถ่ายทอดสด พร้อมช่วงถาม-ตอบกับทีมแพทย์ VitalLife" data-en="Each session is a 45-minute live Zoom with a Q&A segment with the VitalLife doctor team.">Each session is a 45-minute live Zoom with a Q&A segment with the VitalLife doctor team.</p>
+
+    <div class="card reveal" style="overflow-x:auto;">
+      <table class="session-table">
+        <thead>
+          <tr>
+            <th data-th="เซสชั่น" data-en="Session">Session</th>
+            <th data-th="สัปดาห์" data-en="Week">Week</th>
+            <th data-th="หัวข้อ" data-en="Topic">Topic</th>
+            <th data-th="เสาหลัก" data-en="Pillar">Pillar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Session 1</strong></td>
+            <td><span class="badge badge-gold-outline">Week 1</span></td>
+            <td data-th="Kickoff + Sleep & Longevity" data-en="Kickoff + Sleep & Longevity">Kickoff + Sleep & Longevity</td>
+            <td><span class="tag tag-sleep"><i data-lucide="moon" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:3px;"></i>Sleep</span></td>
+          </tr>
+          <tr>
+            <td><strong>Session 2</strong></td>
+            <td><span class="badge badge-gold-outline">Week 1</span></td>
+            <td data-th="การกินเพื่อ Longevity" data-en="Eating for Longevity">Eating for Longevity</td>
+            <td><span class="tag tag-nutrition"><i data-lucide="leaf" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:3px;"></i>Nutrition</span></td>
+          </tr>
+          <tr>
+            <td><strong>Session 3</strong></td>
+            <td><span class="badge badge-gold-outline">Week 2</span></td>
+            <td data-th="โภชนาการ & สุขภาพลำไส้" data-en="Nutrition & Gut Health">Nutrition & Gut Health</td>
+            <td><span class="tag tag-nutrition"><i data-lucide="leaf" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:3px;"></i>Nutrition</span></td>
+          </tr>
+          <tr>
+            <td><strong>Session 4</strong></td>
+            <td><span class="badge badge-gold-outline">Week 2</span></td>
+            <td data-th="การออกกำลังกายเพื่อ Longevity" data-en="Movement for Longevity">Movement for Longevity</td>
+            <td><span class="tag tag-movement"><i data-lucide="zap" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:3px;"></i>Movement</span></td>
+          </tr>
+          <tr>
+            <td><strong>Session 5</strong></td>
+            <td><span class="badge badge-gold-outline">Week 3</span></td>
+            <td data-th="ความเครียดและสุขภาพสมอง" data-en="Stress & Cognitive Health">Stress & Cognitive Health</td>
+            <td><span class="tag tag-stress"><i data-lucide="wind" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:3px;"></i>Stress</span></td>
+          </tr>
+          <tr>
+            <td><strong>Session 6</strong></td>
+            <td><span class="badge badge-gold-outline">Week 3</span></td>
+            <td data-th="Final Review + แผน Longevity ส่วนตัว" data-en="Final Review + Personal Longevity Plan">Final Review + Personal Longevity Plan</td>
+            <td><span class="tag tag-mindset"><i data-lucide="brain" style="width:11px;height:11px;display:inline;vertical-align:middle;margin-right:3px;"></i>Mindset</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REWARDS ==================== -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:40px;">
+      <h2 class="reveal" data-th="รางวัลสำหรับผู้สำเร็จ" data-en="Rewards for Completers">Rewards for Completers</h2>
+      <p class="reveal" style="color:var(--text-2); margin-top:8px;" data-th="ทำภารกิจ ≥14/21 เพื่อเข้าเกณฑ์ ผู้ที่มีคะแนนสูงสุดเลือกรางวัล 1 ชิ้น" data-en="Complete ≥14/21 missions to qualify. Top performers choose one prize.">Complete ≥14/21 missions to qualify. Top performers choose one prize.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="reward-card">
+        <div class="reward-icon">💊</div>
+        <h4 data-th="Micronutrient Package" data-en="Micronutrient Package">Micronutrient Package</h4>
+        <div class="reward-value">฿2,520</div>
+        <p data-th="ส่วนลด 10% สำหรับแพ็กเกจไมโครนิวเทรียนต์ VitalLife" data-en="10% off VitalLife micronutrient package">10% off VitalLife micronutrient package</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-icon">🩺</div>
+        <h4 data-th="Health Checkup Consultation" data-en="Health Checkup Consultation">Health Checkup Consultation</h4>
+        <div class="reward-value">฿2,600</div>
+        <p data-th="ปรึกษาแพทย์เรื่องสุขภาพเชิงป้องกัน" data-en="Preventive health consultation with a VitalLife physician">Preventive health consultation with a VitalLife physician</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-icon">🧬</div>
+        <h4 data-th="DNA All Health" data-en="DNA All Health">DNA All Health</h4>
+        <div class="reward-value">฿2,700</div>
+        <p data-th="ส่วนลด 10% สำหรับการตรวจ DNA ด้านสุขภาพ" data-en="10% off DNA All Health screening">10% off DNA All Health screening</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-icon">✍️</div>
+        <h4 data-th="Longevity Award Blog Feature" data-en="Longevity Award Blog Feature">Longevity Award Blog Feature</h4>
+        <div class="reward-value" data-th="บทความ" data-en="Feature">Feature</div>
+        <p data-th="เรื่องราวของคุณในบล็อก VitalLife Longevity" data-en="Your story featured on the VitalLife Longevity Blog">Your story featured on the VitalLife Longevity Blog</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-icon">🎓</div>
+        <h4 data-th="ใบรับรองดิจิทัล + LinkedIn Badge" data-en="Digital Certificate + LinkedIn Badge">Digital Certificate + LinkedIn Badge</h4>
+        <div class="reward-value" data-th="Certificate" data-en="Certificate">Certificate</div>
+        <p data-th="ใบรับรองการสำเร็จพร้อม LinkedIn badge สำหรับการแชร์" data-en="Completion certificate and shareable LinkedIn badge">Completion certificate and shareable LinkedIn badge</p>
+      </div>
+      <div class="reward-card">
+        <div class="reward-icon">🌟</div>
+        <h4 data-th="Vitality Circle Alumni Access" data-en="Vitality Circle Alumni Access">Vitality Circle Alumni Access</h4>
+        <div class="reward-value" data-th="สมาชิก" data-en="Membership">Membership</div>
+        <p data-th="เข้าร่วมชุมชนศิษย์เก่า VitalLife Longevity Challenge สำหรับ Challenges ถัดไป" data-en="Join the exclusive VitalLife Longevity Challenge alumni community for future challenges.">Join the exclusive VitalLife Longevity Challenge alumni community for future challenges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GAMIFICATION EXPLAINED ==================== -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <h2 class="reveal" style="text-align:center; margin-bottom:40px;" data-th="ระบบคะแนนและ Badges" data-en="Points & Badges System">Points & Badges System</h2>
+    <div class="grid-2 reveal" style="display:grid; grid-template-columns:1fr; gap:24px;">
+
+      <!-- Points table -->
+      <div class="card">
+        <h3 style="margin-bottom:16px;" data-th="วิธีรับคะแนน" data-en="How to Earn Points">How to Earn Points</h3>
+        <table class="points-table">
+          <thead>
+            <tr>
+              <th data-th="กิจกรรม" data-en="Activity">Activity</th>
+              <th data-th="คะแนน" data-en="Points">Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-th="✅ ทำภารกิจสำเร็จ" data-en="✅ Complete a Mission">✅ Complete a Mission</td>
+              <td><strong style="color:var(--gold);">+50</strong></td>
+            </tr>
+            <tr>
+              <td data-th="📡 เข้าร่วม Zoom Session" data-en="📡 Attend Zoom Session">📡 Attend Zoom Session</td>
+              <td><strong style="color:var(--gold);">+30</strong></td>
+            </tr>
+            <tr>
+              <td data-th="💬 โพสต์ใน Facebook Group" data-en="💬 Post in Facebook Group">💬 Post in Facebook Group</td>
+              <td><strong style="color:var(--gold);">+10</strong></td>
+            </tr>
+            <tr>
+              <td data-th="👥 แนะนำเพื่อน" data-en="👥 Refer a Friend">👥 Refer a Friend</td>
+              <td><strong style="color:var(--gold);">+100</strong></td>
+            </tr>
+            <tr>
+              <td data-th="🔥 ทำครบ 7 วันในสัปดาห์" data-en="🔥 Perfect Week (7/7 Missions)">🔥 Perfect Week (7/7 Missions)</td>
+              <td><strong style="color:var(--gold);">+75</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Badges -->
+      <div class="card">
+        <h3 style="margin-bottom:16px;" data-th="Badges ที่สามารถปลดล็อก" data-en="Badges to Unlock">Badges to Unlock</h3>
+        <div class="badge-list">
+          <div class="badge-item">
+            <div class="badge-icon" style="background:linear-gradient(135deg,#FEF3C7,#FCD34D);box-shadow:0 2px 10px rgba(249,115,22,0.3);"><i data-lucide="flame" style="width:20px;height:20px;color:#F97316;"></i></div>
+            <div>
+              <div style="font-weight:600;" data-th="7-Day Streak" data-en="7-Day Streak">7-Day Streak</div>
+              <div style="font-size:0.78rem; color:var(--text-2);" data-th="ทำภารกิจต่อเนื่อง 7 วัน" data-en="Complete missions 7 days in a row">Complete missions 7 days in a row</div>
+            </div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon" style="background:linear-gradient(135deg,var(--mindset-bg),#C7D2FE);box-shadow:0 2px 10px rgba(99,102,241,0.2);"><i data-lucide="video" style="width:20px;height:20px;color:var(--mindset);"></i></div>
+            <div>
+              <div style="font-weight:600;" data-th="Zoom Veteran" data-en="Zoom Veteran">Zoom Veteran</div>
+              <div style="font-size:0.78rem; color:var(--text-2);" data-th="เข้าร่วม Zoom 2 sessions ขึ้นไป" data-en="Attend 2+ Zoom sessions">Attend 2+ Zoom sessions</div>
+            </div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon" style="background:linear-gradient(135deg,var(--connection-bg),#FBCFE8);box-shadow:0 2px 10px rgba(236,72,153,0.2);"><i data-lucide="message-circle" style="width:20px;height:20px;color:var(--connection);"></i></div>
+            <div>
+              <div style="font-weight:600;" data-th="Community Champion" data-en="Community Champion">Community Champion</div>
+              <div style="font-size:0.78rem; color:var(--text-2);" data-th="โพสต์ใน Facebook Group 5 ครั้งขึ้นไป" data-en="Post 5+ times in Facebook Group">Post 5+ times in Facebook Group</div>
+            </div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon" style="background:linear-gradient(135deg,var(--nutrition-bg),#6EE7B7);box-shadow:0 2px 10px rgba(16,185,129,0.25);"><i data-lucide="award" style="width:20px;height:20px;color:var(--nutrition);"></i></div>
+            <div>
+              <div style="font-weight:600;" data-th="Longevity Champion" data-en="Longevity Champion">Longevity Champion</div>
+              <div style="font-size:0.78rem; color:var(--text-2);" data-th="ทำครบ 21 ภารกิจ" data-en="Complete all 21 missions">Complete all 21 missions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section" style="background:white;" id="faq">
+  <div class="container" style="max-width:720px;">
+    <h2 class="reveal" style="text-align:center; margin-bottom:32px;" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">Frequently Asked Questions</h2>
+
+    <details class="faq-item reveal">
+      <summary data-th="โปรแกรมนี้ฟรีจริงหรือ?" data-en="Is this really free?">Is this really free?</summary>
+      <div data-th="ใช่ ฟรี 100% ไม่มีค่าใช้จ่าย ไม่ต้องใช้บัตรเครดิต ไม่มีการซื้อสินค้าบังคับ โปรแกรมเป็นสิทธิประโยชน์จาก VitalLife สำหรับผู้ที่ต้องการเริ่มต้นใช้ชีวิต Longevity" data-en="Yes, 100% free. No credit card, no mandatory purchases. This programme is a VitalLife initiative for people who want to start their longevity journey.">Yes, 100% free. No credit card, no mandatory purchases. This programme is a VitalLife initiative for people who want to start their longevity journey.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary data-th="ต้องใช้เวลานานแค่ไหนต่อวัน?" data-en="How much time does it take each day?">How much time does it take each day?</summary>
+      <div data-th="ประมาณ 15 นาทีต่อวัน ภารกิจส่วนใหญ่เป็นนิสัยที่แทรกเข้าไปในชีวิตประจำวัน เช่น การเดิน การหายใจ หรือการเลือกอาหาร ไม่ใช่กิจกรรมที่ต้องใช้เวลาพิเศษ" data-en="About 15 minutes per day. Most missions are habits you weave into your daily routine — walking, breathing, choosing food — not separate activities that demand extra time.">About 15 minutes per day. Most missions are habits you weave into your daily routine — walking, breathing, choosing food — not separate activities that demand extra time.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary data-th="ต้องใช้อุปกรณ์หรืออาหารเสริมไหม?" data-en="Do I need equipment or supplements?">Do I need equipment or supplements?</summary>
+      <div data-th="ไม่ต้องเลย โปรแกรมออกแบบมาให้ทำได้ด้วยร่างกายของคุณเอง อาหารในชีวิตประจำวัน และสิ่งแวดล้อมรอบตัว อาหารเสริมและอุปกรณ์เป็นตัวเลือกเสริมเท่านั้น" data-en="Not at all. The programme is designed to work with your own body, everyday food, and your environment. Supplements and equipment are entirely optional.">Not at all. The programme is designed to work with your own body, everyday food, and your environment. Supplements and equipment are entirely optional.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary data-th="ปลอดภัยสำหรับผู้ที่มีโรคประจำตัวไหม?" data-en="Is it safe if I have a health condition?">Is it safe if I have a health condition?</summary>
+      <div data-th="โปรแกรมนี้ออกแบบมาให้ปลอดภัยสำหรับผู้ใหญ่ทั่วไป อย่างไรก็ตาม หากคุณมีโรคประจำตัว ควรปรึกษาแพทย์ก่อนเริ่มโปรแกรม แพทย์ VitalLife ยินดีตอบคำถามในทุก Zoom Session" data-en="This programme is designed to be safe for most healthy adults. However, if you have a medical condition, please consult your doctor first. VitalLife physicians are available to answer individual questions during every Zoom session.">This programme is designed to be safe for most healthy adults. However, if you have a medical condition, please consult your doctor first. VitalLife physicians are available to answer individual questions during every Zoom session.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary data-th="ถ้าพลาดวันใดวันหนึ่งจะเกิดอะไรขึ้น?" data-en="What if I miss a day?">What if I miss a day?</summary>
+      <div data-th="ไม่เป็นไร! เราเชื่อในความสม่ำเสมอ ไม่ใช่ความสมบูรณ์แบบ คุณยังสามารถทำภารกิจที่พลาดในวันถัดไปได้ ตราบใดที่คุณทำครบ ≥14/21 ภารกิจ คุณก็ยังเข้าเกณฑ์รางวัล" data-en="No problem! We believe in consistency, not perfection. You can still complete missed missions the next day. As long as you finish ≥14/21 missions, you still qualify for rewards.">No problem! We believe in consistency, not perfection. You can still complete missed missions the next day. As long as you finish ≥14/21 missions, you still qualify for rewards.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary data-th="ข้อมูลของฉันจะถูกนำไปใช้อย่างไร?" data-en="How is my data used?">How is my data used?</summary>
+      <div data-th="ข้อมูลของคุณจะถูกเก็บไว้อย่างเป็นความลับ ใช้เพื่อปรับแต่งประสบการณ์และรายงานความคืบหน้าเท่านั้น ไม่มีการแชร์หรือขายข้อมูลส่วนตัวให้บุคคลที่สาม" data-en="Your data is kept strictly confidential, used only to personalise your experience and report your progress. We never share or sell your personal data to third parties.">Your data is kept strictly confidential, used only to personalise your experience and report your progress. We never share or sell your personal data to third parties.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary data-th="โปรแกรมนี้แตกต่างจากแอปสุขภาพทั่วไปอย่างไร?" data-en="How is this different from other health apps?">How is this different from other health apps?</summary>
+      <div data-th="ความแตกต่างสำคัญ: 1) ออกแบบโดยแพทย์จริง 2) มี Live Sessions ถ่ายทอดสด 3) ชุมชนแบบ real-time 4) อ้างอิง 6 เสาหลัก Lifestyle Medicine ครบทุกด้าน 5) มีรางวัลจริงสำหรับผู้สำเร็จ" data-en="Key differences: 1) Doctor-designed curriculum 2) Live Zoom sessions 3) Real-time community 4) Covers all 6 Pillars of Lifestyle Medicine 5) Real rewards for completers.">Key differences: 1) Doctor-designed curriculum 2) Live Zoom sessions 3) Real-time community 4) Covers all 6 Pillars of Lifestyle Medicine 5) Real rewards for completers.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary data-th="สมัครได้ที่ไหน?" data-en="How do I sign up?">How do I sign up?</summary>
+      <div data-th="คลิกปุ่ม 'สมัครฟรี' ที่ด้านบนของหน้า กรอกข้อมูลพื้นฐาน ประเมินสุขภาพเริ่มต้น แล้วเริ่มต้น Day 1 ได้เลย ใช้เวลาเพียง 2 นาที" data-en="Click the 'Register Free' button at the top of any page, fill in your basic info, complete your health baseline, and you're ready for Day 1. It takes 2 minutes.">Click the 'Register Free' button at the top of any page, fill in your basic info, complete your health baseline, and you're ready for Day 1. It takes 2 minutes.</div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="section" style="background:var(--dark-card);">
+  <div class="container" style="max-width:680px; text-align:center;">
+    <h2 class="reveal" style="color:white; margin-bottom:12px;" data-th="มีคำถาม? ติดต่อเรา" data-en="Have Questions? Contact Us">Have Questions? Contact Us</h2>
+    <p class="reveal" style="color:rgba(255,255,255,0.65); margin-bottom:32px;" data-th="ทีมแพทย์ VitalLife พร้อมช่วยเหลือคุณตลอด 21 วัน" data-en="The VitalLife team is here to support you throughout all 21 days.">The VitalLife team is here to support you throughout all 21 days.</p>
+    <div class="contact-grid reveal">
+      <a href="#" class="btn" style="background:#00B900; color:white; font-weight:600; border-radius:var(--radius-pill);" data-th="💬 Line@ VitalLife" data-en="💬 Line@ VitalLife">💬 Line@ VitalLife</a>
+      <a href="#" class="btn btn-facebook" data-th="𝑓 Facebook Group" data-en="𝑓 Facebook Group">𝑓 Facebook Group</a>
+      <a href="mailto:info@vitallife.co.th" class="btn btn-ghost" style="color:white; border-color:rgba(255,255,255,0.3);" data-th="✉️ อีเมล" data-en="✉️ Email">✉️ Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html"><img src="assets/images/logo.svg" alt="VitalLife" style="height:32px; margin-bottom:10px;"></a>
+      <p class="footer-tagline" data-th="21 วัน เพื่อชีวิตที่ยืนยาวกว่า" data-en="21 Days to a Longer Life">21 Days to a Longer Life</p>
+    </div>
+    <div class="footer-links">
+      <a href="program.html" data-th="โปรแกรม" data-en="Program">Program</a>
+      <a href="about.html" data-th="เกี่ยวกับ" data-en="About">About</a>
+      <a href="register.html" data-th="สมัคร" data-en="Register">Register</a>
+      <a href="dashboard.html" data-th="Dashboard" data-en="Dashboard">Dashboard</a>
+    </div>
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook"><i data-lucide="facebook" style="width:16px;height:16px;"></i></a>
+      <a href="#" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px;"></i></a>
+      <a href="#" aria-label="Music"><i data-lucide="music" style="width:16px;height:16px;"></i></a>
+    </div>
+    <p class="footer-copy" data-th="© 2025 VitalLife. สงวนลิขสิทธิ์" data-en="© 2025 VitalLife. All rights reserved.">© 2025 VitalLife. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

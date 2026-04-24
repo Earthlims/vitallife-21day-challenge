@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — VitalLife 21-Day Challenge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { padding-bottom: 80px; }
+    .dash-top-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(248,249,250,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .dash-top-inner { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .dash-chips { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .dash-chip {
+      display:flex; align-items:center; gap:5px;
+      background:white; border:1px solid var(--border);
+      border-radius:var(--radius-pill); padding:5px 12px;
+      font-size:0.8rem; font-weight:600;
+    }
+    .dash-chip.gold { background:var(--gold); color:white; border-color:var(--gold); }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; animation:fade-up 0.25s ease both; }
+    .dash-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    @media(min-width:900px) { .dash-grid { grid-template-columns:1fr 340px; } }
+    .week-nav-btn {
+      background:none; border:1px solid var(--border); cursor:pointer;
+      color:var(--text-2); padding:4px 8px; border-radius:8px;
+      display:flex; align-items:center; transition:all 0.15s;
+    }
+    .week-nav-btn:hover { background:var(--bg); color:var(--text); }
+    .week-nav-btn:disabled { opacity:0.3; cursor:not-allowed; }
+    .week-pill { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:var(--radius-pill); font-size:0.7rem; font-weight:600; }
+    .week-pill.done  { background:var(--success-bg); color:var(--success); }
+    .week-pill.active{ background:var(--gold-light); color:var(--gold-hover); }
+    .week-pill.locked{ background:var(--bg); color:var(--text-3); }
+    .proof-modal-overlay {
+      display:none; position:fixed; inset:0; z-index:300;
+      background:rgba(0,0,0,0.55); align-items:flex-end; justify-content:center;
+    }
+    .proof-modal-overlay.open { display:flex; }
+    .proof-modal-sheet {
+      background:white; border-radius:20px 20px 0 0;
+      padding:28px 24px 40px; width:100%; max-width:520px;
+      animation:slide-up 0.3s ease both;
+    }
+    @keyframes slide-up { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .upload-drop {
+      border:2px dashed var(--border); border-radius:12px;
+      padding:28px 16px; text-align:center; cursor:pointer;
+      transition:border-color 0.2s,background 0.2s; margin-bottom:14px;
+    }
+    .upload-drop:hover,.upload-drop.dragover { border-color:var(--gold); background:var(--gold-light); }
+    .vitality-score-ring {
+      width:110px; height:110px; border-radius:50%;
+      background:conic-gradient(var(--gold) 0deg 252deg,rgba(255,255,255,0.12) 252deg);
+      display:flex; align-items:center; justify-content:center; margin:0 auto 12px;
+    }
+    .vitality-score-inner {
+      width:80px; height:80px; background:var(--dark-card); border-radius:50%;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+    }
+    .journey-step { display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); }
+    .journey-step:last-child { border-bottom:none; }
+    .journey-dot { width:28px; height:28px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; }
+    .bottom-nav-item svg { display:block; margin:0 auto 3px; }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="dash-top-bar">
+  <div class="container dash-top-inner">
+    <a href="index.html" class="navbar-logo">
+      <img src="assets/images/logo.svg" alt="VitalLife" style="height:28px;">
+    </a>
+    <div class="dash-chips">
+      <div class="dash-chip">
+        <i data-lucide="flame" style="width:13px;height:13px;color:#F97316;"></i>
+        <span id="streak-count">7</span> days
+      </div>
+      <div class="dash-chip gold">
+        <i data-lucide="star" style="width:13px;height:13px;"></i>
+        <span id="pts-count">847</span> pts
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="avatar avatar-sm" style="cursor:pointer;">S</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bottom-nav-item active" onclick="switchTab('home')" id="nav-home">
+    <i data-lucide="home" style="width:18px;height:18px;"></i>
+    <span>Home</span>
+  </button>
+  <button class="bottom-nav-item" onclick="switchTab('missions')" id="nav-missions">
+    <i data-lucide="list-checks" style="width:18px;height:18px;"></i>
+    <span>Missions</span>
+  </button>
+  <button class="bottom-nav-item" onclick="switchTab('progress')" id="nav-progress">
+    <i data-lucide="bar-chart-2" style="width:18px;height:18px;"></i>
+    <span>Progress</span>
+  </button>
+  <button class="bottom-nav-item" onclick="switchTab('community')" id="nav-community">
+    <i data-lucide="users" style="width:18px;height:18px;"></i>
+    <span>Community</span>
+  </button>
+  <button class="bottom-nav-item" onclick="switchTab('profile')" id="nav-profile">
+    <i data-lucide="user" style="width:18px;height:18px;"></i>
+    <span>Profile</span>
+  </button>
+</nav>
+
+<!-- HOME TAB -->
+<div class="tab-panel active" id="tab-home">
+  <div class="section-sm">
+    <div class="container">
+
+      <div style="margin-bottom:16px;">
+        <p style="font-size:0.82rem;color:var(--text-2);" id="greeting">Good morning</p>
+        <h2>Sarawut K. &#x1F44B;</h2>
+      </div>
+
+      <div class="card-dark reveal" style="margin-bottom:20px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <div class="dark-card-label">Week 2 &mdash; Build</div>
+            <div class="dark-card-title">Day 8 <span style="font-size:1.25rem;font-weight:400;color:rgba(255,255,255,0.4);">/ 21</span></div>
+          </div>
+          <span class="badge badge-gold">In Progress</span>
+        </div>
+        <div class="progress-bar" style="margin-bottom:12px;">
+          <div class="progress-bar-fill bar-animate" style="width:38%;"></div>
+        </div>
+        <div class="dark-card-metric-row">
+          <div class="metric-chip">
+            <i data-lucide="flame" style="width:12px;height:12px;color:#F97316;"></i>
+            <span class="metric-chip-val">7</span><span class="metric-chip-label"> day streak</span>
+          </div>
+          <div class="metric-chip">
+            <i data-lucide="star" style="width:12px;height:12px;color:var(--gold);"></i>
+            <span class="metric-chip-val">847</span><span class="metric-chip-label"> pts</span>
+          </div>
+          <div class="metric-chip">
+            <i data-lucide="check-circle" style="width:12px;height:12px;color:var(--success);"></i>
+            <span class="metric-chip-val">7/7 Week 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+
+          <!-- Today mission card -->
+          <div class="card reveal" id="mission-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span class="mission-day-badge" style="font-size:0.8rem;padding:4px 12px;">Day 8</span>
+              <span class="tag tag-nutrition" style="display:flex;align-items:center;gap:4px;">
+                <i data-lucide="timer" style="width:11px;height:11px;"></i> Intermittent Fasting
+              </span>
+            </div>
+            <h3 style="margin-bottom:8px;">Introduce Intermittent Fasting 12:12</h3>
+            <p style="font-size:0.875rem;margin-bottom:12px;">Eat within a 12-hour window. Finish dinner by 7pm, don't eat until 7am. Black coffee and water are fine during the fasting window.</p>
+            <details class="mission-detail doctor-tip" style="margin-bottom:8px;">
+              <summary style="display:flex;align-items:center;gap:6px;">
+                <i data-lucide="stethoscope" style="width:13px;height:13px;color:#10B981;"></i> Doctor Tip
+              </summary>
+              <div class="mission-detail-body">This is not about starving. Eat full, nutrient-dense meals within your window.</div>
+            </details>
+            <details class="mission-detail science" style="margin-bottom:16px;">
+              <summary style="display:flex;align-items:center;gap:6px;">
+                <i data-lucide="microscope" style="width:13px;height:13px;color:#6366F1;"></i> Science
+              </summary>
+              <div class="mission-detail-body">Even a 12-hour fasting window improves insulin sensitivity, reduces triglycerides, and supports autophagy (cellular cleanup) within 1&ndash;2 weeks.</div>
+            </details>
+            <button class="btn btn-primary btn-block btn-lg" id="complete-btn" onclick="openProofModal()" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+              <i data-lucide="upload" style="width:16px;height:16px;"></i> Complete the Mission
+            </button>
+            <div id="mission-done" style="display:none;text-align:center;padding:14px;background:var(--success-bg);border-radius:10px;color:var(--success);font-weight:600;">
+              <i data-lucide="check-circle-2" style="width:18px;height:18px;display:inline;vertical-align:middle;margin-right:6px;"></i>
+              Mission Complete! +50 pts earned
+            </div>
+          </div>
+
+          <!-- Week progress navigable -->
+          <div class="card reveal">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;">
+              <button class="week-nav-btn" onclick="changeWeekView(-1)" id="btn-prev-week">
+                <i data-lucide="chevron-left" style="width:15px;height:15px;"></i>
+              </button>
+              <div style="text-align:center;flex:1;">
+                <h4 id="week-view-label" style="margin:0;font-size:0.9rem;">Week 2 Progress</h4>
+                <div id="week-view-status" style="margin-top:4px;"></div>
+              </div>
+              <button class="week-nav-btn" onclick="changeWeekView(1)" id="btn-next-week">
+                <i data-lucide="chevron-right" style="width:15px;height:15px;"></i>
+              </button>
+            </div>
+            <div class="day-circles" id="streak-row"></div>
+            <div id="week-view-summary" style="margin-top:10px;font-size:0.75rem;color:var(--text-2);text-align:center;"></div>
+          </div>
+
+          <!-- Upcoming Zoom -->
+          <div class="card reveal" style="border-left:4px solid var(--gold);">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div style="flex:1;">
+                <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-2);margin-bottom:4px;">Next Zoom Session</div>
+                <h4>Session 3: Nutrition &amp; Gut Health</h4>
+                <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                  <span class="tag tag-nutrition" style="display:flex;align-items:center;gap:4px;">
+                    <i data-lucide="leaf" style="width:11px;height:11px;"></i> Nutrition
+                  </span>
+                  <span style="font-size:0.78rem;color:var(--text-2);display:flex;align-items:center;gap:4px;">
+                    <i data-lucide="calendar" style="width:12px;height:12px;"></i> 45 min &middot; Live + Q&amp;A
+                  </span>
+                </div>
+              </div>
+              <div style="text-align:center;background:var(--dark-card);padding:10px 14px;border-radius:10px;color:white;min-width:80px;">
+                <div style="font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px;">Starts in</div>
+                <div id="zoom-countdown" style="font-size:1.1rem;font-weight:600;color:var(--gold);">2d 14h</div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm btn-block" style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <i data-lucide="video" style="width:14px;height:14px;"></i> Join Zoom Session &rarr;
+            </button>
+          </div>
+
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+
+          <div class="card reveal">
+            <h4 style="margin-bottom:12px;">Points &amp; Level</h4>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px;">
+              <span style="font-size:2rem;font-weight:600;color:var(--gold);" id="pts-display">847</span>
+              <span style="font-size:0.8rem;color:var(--text-2);">pts</span>
+            </div>
+            <div style="font-size:0.82rem;font-weight:600;margin-bottom:8px;">VitalLife Challenger</div>
+            <div class="progress-bar light" style="margin-bottom:6px;">
+              <div class="progress-bar-fill" style="width:56%;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-2);">
+              <span>847 pts</span><span>Health Pioneer at 1,500</span>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h4 style="margin-bottom:14px;">Earned Badges</h4>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:38px;height:38px;background:linear-gradient(135deg,#FEF3C7,#FCD34D);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(249,115,22,0.25);">
+                  <i data-lucide="flame" style="width:18px;height:18px;color:#F97316;"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:0.875rem;font-weight:600;">7-Day Streak</div>
+                  <div style="font-size:0.72rem;color:var(--text-2);">7 days in a row</div>
+                </div>
+                <span class="badge badge-gold-outline">Earned</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:38px;height:38px;background:linear-gradient(135deg,var(--mindset-bg),#C7D2FE);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(99,102,241,0.2);">
+                  <i data-lucide="video" style="width:18px;height:18px;color:var(--mindset);"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:0.875rem;font-weight:600;">Zoom Veteran</div>
+                  <div style="font-size:0.72rem;color:var(--text-2);">Attended 2 sessions</div>
+                </div>
+                <span class="badge badge-gold-outline">Earned</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;opacity:0.45;">
+                <div style="width:38px;height:38px;background:#F3F4F6;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                  <i data-lucide="message-circle" style="width:18px;height:18px;color:var(--text-3);"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:0.875rem;font-weight:600;">Community Champion</div>
+                  <div style="font-size:0.72rem;color:var(--text-2);">Post 5 times in Facebook Group</div>
+                </div>
+                <span class="badge badge-gray" style="display:flex;align-items:center;gap:4px;">
+                  <i data-lucide="lock" style="width:10px;height:10px;"></i> Locked
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <h4>Leaderboard</h4>
+              <span class="badge badge-gray">Week 2</span>
+            </div>
+            <div id="leaderboard-list"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSIONS TAB -->
+<div class="tab-panel" id="tab-missions">
+  <div class="section-sm">
+    <div class="container">
+      <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <h2>All Missions</h2>
+        <a href="program.html" class="btn btn-ghost btn-sm">View Full Mission Board &rarr;</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;" id="mini-missions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS TAB -->
+<div class="tab-panel" id="tab-progress">
+  <div class="section-sm">
+    <div class="container">
+      <div style="margin-bottom:20px;">
+        <h2>Your Journey</h2>
+        <p style="font-size:0.875rem;color:var(--text-2);">Day 8 of 21 &mdash; you're building real momentum.</p>
+      </div>
+
+      <div class="card reveal" style="margin-bottom:16px;text-align:center;background:linear-gradient(135deg,#12131A 60%,#1C1D28);color:white;border:none;">
+        <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Vitality Score</div>
+        <div class="vitality-score-ring">
+          <div class="vitality-score-inner">
+            <div style="font-size:1.6rem;font-weight:800;color:var(--gold);">70</div>
+            <div style="font-size:0.6rem;color:rgba(255,255,255,0.5);">/ 100</div>
+          </div>
+        </div>
+        <div style="font-size:1rem;font-weight:600;color:white;margin-bottom:4px;">Rising Challenger</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.55);">+14 pts since Day 1 &middot; top 32% of cohort</div>
+        <div style="display:flex;justify-content:space-around;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);">
+          <div><div style="font-size:1.25rem;font-weight:700;color:var(--gold);">8</div><div style="font-size:0.68rem;color:rgba(255,255,255,0.45);">Days Done</div></div>
+          <div><div style="font-size:1.25rem;font-weight:700;color:var(--gold);">7</div><div style="font-size:0.68rem;color:rgba(255,255,255,0.45);">Streak</div></div>
+          <div><div style="font-size:1.25rem;font-weight:700;color:var(--gold);">847</div><div style="font-size:0.68rem;color:rgba(255,255,255,0.45);">Points</div></div>
+          <div><div style="font-size:1.25rem;font-weight:700;color:var(--gold);">2</div><div style="font-size:0.68rem;color:rgba(255,255,255,0.45);">Badges</div></div>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-bottom:16px;">
+        <h4 style="margin-bottom:16px;">Weekly Completion</h4>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;">
+          <div class="progress-ring-wrap">
+            <div class="progress-ring" style="background:conic-gradient(var(--success) 360deg,#E5E7EB 0deg);">
+              <div class="progress-ring-inner"><div class="progress-ring-num">7/7</div><div class="progress-ring-sub">Done</div></div>
+            </div>
+            <div class="progress-ring-label">Week 1</div>
+            <span class="week-pill done" style="margin-top:4px;">
+              <i data-lucide="check" style="width:10px;height:10px;"></i> Complete
+            </span>
+          </div>
+          <div class="progress-ring-wrap">
+            <div class="progress-ring" style="background:conic-gradient(var(--gold) 52deg,#E5E7EB 0deg);">
+              <div class="progress-ring-inner"><div class="progress-ring-num">1/7</div><div class="progress-ring-sub">Active</div></div>
+            </div>
+            <div class="progress-ring-label">Week 2</div>
+            <span class="week-pill active" style="margin-top:4px;">
+              <i data-lucide="zap" style="width:10px;height:10px;"></i> In Progress
+            </span>
+          </div>
+          <div class="progress-ring-wrap" style="opacity:0.45;">
+            <div class="progress-ring" style="background:conic-gradient(#E5E7EB 360deg,#E5E7EB 0deg);">
+              <div class="progress-ring-inner">
+                <div class="progress-ring-num" style="font-size:0.75rem;"><i data-lucide="lock" style="width:14px;height:14px;display:inline;vertical-align:middle;"></i></div>
+                <div class="progress-ring-sub">Soon</div>
+              </div>
+            </div>
+            <div class="progress-ring-label">Week 3</div>
+            <span class="week-pill locked" style="margin-top:4px;">Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-bottom:16px;">
+        <h4 style="margin-bottom:14px;">Your Transformation Story</h4>
+        <div class="journey-step">
+          <div class="journey-dot" style="background:var(--success-bg);color:var(--success);">1</div>
+          <div>
+            <div style="font-size:0.875rem;font-weight:600;">Week 1 &mdash; Reset</div>
+            <div style="font-size:0.78rem;color:var(--text-2);margin-top:2px;">7/7 missions &middot; Sleep baseline set &middot; Morning walks started</div>
+            <span class="badge" style="background:var(--success-bg);color:var(--success);font-size:0.68rem;margin-top:6px;display:inline-flex;align-items:center;gap:4px;">
+              <i data-lucide="check" style="width:10px;height:10px;"></i> Completed
+            </span>
+          </div>
+        </div>
+        <div class="journey-step">
+          <div class="journey-dot" style="background:var(--gold-light);color:var(--gold);">2</div>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem;font-weight:600;">Week 2 &mdash; Build <span style="color:var(--gold);font-size:0.75rem;">(current)</span></div>
+            <div style="font-size:0.78rem;color:var(--text-2);margin-top:2px;">1/7 missions &middot; Intermittent Fasting &middot; Resistance Training</div>
+            <div style="background:var(--bg);border-radius:6px;height:6px;margin-top:8px;overflow:hidden;max-width:200px;">
+              <div style="width:14%;height:100%;background:var(--gold);border-radius:6px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-step" style="opacity:0.4;">
+          <div class="journey-dot" style="background:var(--bg);color:var(--text-3);">3</div>
+          <div>
+            <div style="font-size:0.875rem;font-weight:600;">Week 3 &mdash; Lock In</div>
+            <div style="font-size:0.78rem;color:var(--text-2);margin-top:2px;">Cognitive challenges &middot; Social connection &middot; Final assessment</div>
+            <span style="font-size:0.72rem;color:var(--text-3);margin-top:4px;display:inline-block;">Unlocks Day 15</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h4 style="margin-bottom:4px;">5 Key Metrics: Day 1 vs Today</h4>
+        <p style="font-size:0.78rem;color:var(--text-3);margin-bottom:16px;">Self-reported &middot; Final assessment on Day 21</p>
+        <div style="display:flex;flex-direction:column;gap:16px;" id="metric-bars"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY TAB -->
+<div class="tab-panel" id="tab-community">
+  <div class="section-sm">
+    <div class="container">
+      <h2 style="margin-bottom:20px;">VitalLife Community</h2>
+      <div class="card-dark reveal" style="margin-bottom:16px;text-align:center;">
+        <div style="font-size:2.5rem;font-weight:600;color:var(--gold);">428</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:0.875rem;">Missions completed by the group this week</div>
+        <div class="dark-card-divider"></div>
+        <div style="display:flex;justify-content:space-around;">
+          <div><div style="color:var(--gold);font-weight:600;">30</div><div style="font-size:0.7rem;color:rgba(255,255,255,0.5);">Members</div></div>
+          <div><div style="color:var(--gold);font-weight:600;">93%</div><div style="font-size:0.7rem;color:rgba(255,255,255,0.5);">Completed Day 8</div></div>
+          <div>
+            <div><i data-lucide="flame" style="width:16px;height:16px;color:#F97316;display:block;margin:0 auto;"></i></div>
+            <div style="font-size:0.7rem;color:rgba(255,255,255,0.5);">On Fire</div>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal" style="text-align:center;border:2px solid #1877F2;">
+        <div style="font-size:2.5rem;margin-bottom:8px;">&#119891;</div>
+        <h3>VitalLife Facebook Group</h3>
+        <p style="font-size:0.875rem;margin:8px 0 16px;">Share your mission results, cheer on your peers, and get daily doctor updates.</p>
+        <a href="#" class="btn btn-facebook btn-block">Open Facebook Group &rarr;</a>
+      </div>
+      <div class="card reveal" style="margin-top:12px;">
+        <h4 style="margin-bottom:10px;">Post Today's Mission</h4>
+        <textarea class="form-input" rows="3" placeholder="Share your Day 8 experience..."></textarea>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px;">Post to Facebook Group</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE TAB -->
+<div class="tab-panel" id="tab-profile">
+  <div class="section-sm">
+    <div class="container" style="max-width:480px;">
+      <div style="text-align:center;margin-bottom:28px;">
+        <div class="avatar avatar-xl" style="margin:0 auto 12px;">S</div>
+        <h2>Sarawut K.</h2>
+        <p style="color:var(--text-2);font-size:0.875rem;">sarawut@example.com</p>
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <span class="badge badge-gold">VitalLife Challenger</span>
+          <span class="badge badge-green">Day 8 / 21</span>
+        </div>
+      </div>
+      <div class="stats-strip reveal" style="margin-bottom:20px;">
+        <div class="stat-item"><span class="stat-num">847</span><span class="stat-label">Points</span></div>
+        <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Streak</span></div>
+        <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">Missions</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a href="program.html" class="btn btn-secondary btn-block">View Mission Board</a>
+        <a href="about.html" class="btn btn-secondary btn-block">About the Programme</a>
+        <button class="btn btn-ghost btn-block" onclick="alert('Wearable sync coming soon!')" style="display:flex;align-items:center;justify-content:center;gap:6px;">
+          <i data-lucide="watch" style="width:15px;height:15px;"></i> Connect Wearable Device
+        </button>
+        <a href="register.html" class="btn btn-ghost btn-block" style="color:var(--text-2);border-color:var(--border);display:flex;align-items:center;justify-content:center;gap:6px;">
+          <i data-lucide="log-out" style="width:15px;height:15px;"></i> Sign Out
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF UPLOAD MODAL -->
+<div id="proof-modal" class="proof-modal-overlay" onclick="if(event.target===this)closeProofModal()">
+  <div class="proof-modal-sheet">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <h3 style="font-size:1.1rem;">Submit Your Proof</h3>
+      <button onclick="closeProofModal()" style="background:none;border:none;cursor:pointer;color:var(--text-2);padding:4px;">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-2);margin-bottom:18px;">Day 8 &mdash; Intermittent Fasting 12:12 &middot; +50 pts</p>
+    <div class="upload-drop" id="upload-area"
+      onclick="document.getElementById('proof-file').click()"
+      ondragover="event.preventDefault();this.classList.add('dragover')"
+      ondragleave="this.classList.remove('dragover')"
+      ondrop="handleProofDrop(event)">
+      <i data-lucide="upload-cloud" style="width:36px;height:36px;color:var(--text-3);margin:0 auto 10px;display:block;"></i>
+      <p style="font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:4px;">Tap to upload a photo</p>
+      <p style="font-size:0.72rem;color:var(--text-3);">Screenshot, photo, or PDF &middot; Max 10 MB</p>
+    </div>
+    <input type="file" id="proof-file" accept="image/*,.pdf" style="display:none;" onchange="handleProofFile(this)">
+    <div id="file-preview" style="display:none;padding:10px 14px;background:var(--success-bg);border-radius:8px;font-size:0.82rem;color:var(--success);margin-bottom:14px;align-items:center;gap:8px;">
+      <i data-lucide="check-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
+      <span id="file-name" style="word-break:break-all;"></span>
+    </div>
+    <textarea class="form-input" id="proof-note" rows="2"
+      placeholder="Optional: describe your experience today..."
+      style="margin-bottom:14px;resize:none;"></textarea>
+    <button class="btn btn-primary btn-block btn-lg" onclick="submitProof()" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+      <i data-lucide="check" style="width:16px;height:16px;"></i> Confirm &amp; Earn 50 pts
+    </button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

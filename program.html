@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Board — VitalLife 21-Day Challenge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <img src="assets/images/logo.svg" alt="VitalLife Logo">
+    </a>
+    <ul class="navbar-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="register.html" class="btn btn-primary btn-sm">Register Free</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="program.html">21-Day Program</a>
+  <a href="about.html">About the Program</a>
+  <a href="register.html" class="btn btn-primary btn-block">Register Free</a>
+</div>
+
+<!-- PAGE HEADER -->
+<section style="background:var(--dark-card); padding:48px 0 32px;">
+  <div class="container">
+    <span class="badge badge-gold" style="margin-bottom:12px;">21-Day Programme</span>
+    <h1 style="color:white; margin-bottom:8px;">Your Mission Board</h1>
+    <p style="color:rgba(255,255,255,0.65); max-width:520px;">Complete daily missions, upload proof, earn points, and build lasting habits over 21 days.</p>
+    <!-- Week progress strip -->
+    <div style="display:flex; gap:0; margin-top:28px; background:rgba(255,255,255,0.07); border-radius:12px; overflow:hidden; max-width:480px;">
+      <div id="prog-w1" style="flex:1; padding:12px 16px; text-align:center; cursor:pointer; transition:background 0.2s; background:var(--gold);" onclick="switchWeek(1)">
+        <div style="font-size:0.65rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.7);">Week 1</div>
+        <div style="font-size:0.82rem; font-weight:600; color:white;">Reset</div>
+      </div>
+      <div id="prog-w2" style="flex:1; padding:12px 16px; text-align:center; cursor:pointer; transition:background 0.2s;" onclick="switchWeek(2)">
+        <div style="font-size:0.65rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Week 2</div>
+        <div style="font-size:0.82rem; font-weight:600; color:rgba(255,255,255,0.7);">Build</div>
+      </div>
+      <div id="prog-w3" style="flex:1; padding:12px 16px; text-align:center; cursor:pointer; transition:background 0.2s;" onclick="switchWeek(3)">
+        <div style="font-size:0.65rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.5);">Week 3</div>
+        <div style="font-size:0.82rem; font-weight:600; color:rgba(255,255,255,0.7);">Lock In</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION BOARD -->
+<section class="section">
+  <div class="container">
+
+    <!-- WEEK 1 -->
+    <div id="week-1" class="tab-content active">
+      <div style="margin-bottom:24px;">
+        <h2>Week 1 — Reset (Days 1–7)</h2>
+        <p style="color:var(--text-2);">Theme: Sleep, Nutrition & Circadian Foundation — Stabilise your biological baseline.</p>
+      </div>
+      <div class="grid-3" id="missions-w1"></div>
+    </div>
+
+    <!-- WEEK 2 -->
+    <div id="week-2" class="tab-content">
+      <div style="margin-bottom:24px;">
+        <h2>Week 2 — Build (Days 8–14)</h2>
+        <p style="color:var(--text-2);">Theme: Metabolic Health, Strength & Fasting.</p>
+      </div>
+      <div class="grid-3" id="missions-w2"></div>
+    </div>
+
+    <!-- WEEK 3 -->
+    <div id="week-3" class="tab-content">
+      <div style="margin-bottom:24px;">
+        <h2>Week 3 — Lock In (Days 15–21)</h2>
+        <p style="color:var(--text-2);">Theme: Cognitive Resilience, Social Connection & Sustainability.</p>
+      </div>
+      <div class="grid-3" id="missions-w3"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ZOOM SESSIONS -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Doctor Zoom Sessions</span>
+      <h2 class="section-title">6 Live Sessions with VitalLife Doctors</h2>
+      <p class="section-desc">2 sessions per week, 45 minutes each (doctor content + live Q&A). All sessions recorded and posted in the Facebook Group within 24 hours.</p>
+    </div>
+    <div class="grid-2 reveal" id="zoom-cards"></div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="section">
+  <div class="container">
+    <details style="max-width:100%;">
+      <summary style="font-size:1.1rem; font-weight:600; cursor:pointer; padding:16px; background:white; border:1px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:space-between; list-style:none;">
+        <span>🎁 Rewards for Programme Completers</span>
+        <span style="color:var(--text-3); font-weight:400; font-size:0.9rem;">Click to expand ▾</span>
+      </summary>
+      <div style="padding:24px 0;">
+        <div class="grid-3">
+          <div class="reward-card"><div class="reward-icon">💊</div><div class="reward-name">Micronutrient Package</div><div class="reward-value">2,520 THB value</div><p class="reward-desc">10% discount</p></div>
+          <div class="reward-card"><div class="reward-icon">🏥</div><div class="reward-name">Health Checkup</div><div class="reward-value">2,600 THB value</div><p class="reward-desc">Free VitalLife consultation</p></div>
+          <div class="reward-card"><div class="reward-icon">🧬</div><div class="reward-name">DNA All Health</div><div class="reward-value">2,700 THB value</div><p class="reward-desc">10% discount</p></div>
+          <div class="reward-card"><div class="reward-icon">🏆</div><div class="reward-name">Longevity Award Blog</div><div class="reward-value">Public Recognition</div><p class="reward-desc">Your story on VitalLife Blog</p></div>
+          <div class="reward-card"><div class="reward-icon">🎖️</div><div class="reward-name">Digital Certificate</div><div class="reward-value">Shareable on LinkedIn</div><p class="reward-desc">Digital badge + certificate</p></div>
+          <div class="reward-card"><div class="reward-icon">⭕</div><div class="reward-name">Vitality Circle</div><div class="reward-value">Alumni Community</div><p class="reward-desc">Join exclusive community</p></div>
+        </div>
+        <p class="text-center text-sm text-muted" style="margin-top:16px;">*One reward per participant for those completing ≥14/21 missions. Top performers receive additional special recognition.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="upload-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div style="margin-bottom:20px;">
+      <span class="badge badge-gold" id="modal-day-badge">Day 8</span>
+      <h3 id="modal-mission-title" style="margin-top:8px;">Mission Title</h3>
+    </div>
+    <div class="dropzone" id="dropzone">
+      <div class="dropzone-icon">📸</div>
+      <p class="dropzone-text" data-th="<strong>คลิกเพื่ออัพโหลด</strong> หรือลากรูปมาวาง" data-en="<strong>Click to upload</strong> or drag and drop your photo" data-th-html="<strong>คลิกเพื่ออัพโหลด</strong> หรือลากรูปมาวาง" data-en-html="<strong>Click to upload</strong> or drag and drop your photo">
+        <strong>คลิกเพื่ออัพโหลด</strong> หรือลากรูปมาวาง
+      </p>
+      <p class="text-xs text-muted" style="margin-top:6px;">JPG, PNG (max 10MB)</p>
+      <input type="file" accept="image/*" style="display:none" id="file-input">
+    </div>
+    <div id="upload-preview" style="display:none; margin-top:12px;">
+      <img id="preview-img" style="width:100%; border-radius:8px; max-height:200px; object-fit:cover;" src="" alt="Preview">
+    </div>
+    <div class="form-group" style="margin-top:16px;">
+      <label class="form-label">How did it feel? (optional)</label>
+      <textarea class="form-input" id="mission-note" rows="3" placeholder="Write a short note..." maxlength="140"></textarea>
+      <span class="text-xs text-muted" id="char-count">0/140</span>
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" id="submit-mission" style="margin-top:20px;">Submit Mission ✓</button>
+  </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div id="success-toast" style="display:none; position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--success); color:white; padding:14px 28px; border-radius:var(--radius-pill); font-weight:600; font-size:0.9rem; z-index:9999; box-shadow:var(--shadow-lg);">🎉 Mission submitted! +50 points</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border:none; padding:0;">
+      <a href="index.html" class="navbar-logo"><img src="assets/images/logo.svg" alt="VitalLife" style="height:28px; filter:brightness(10);"></a>
+      <p style="color:rgba(255,255,255,0.4); font-size:0.8rem;">© 2025 VitalLife. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+/* ---- Mission Data ---- */
+const missions = {
+  1: [
+    { title_th:'รู้จักตัวเอง (Know Your Baseline)', title_en:'Know Your Baseline', task_th:'ประเมินตัวเองด้วย 5 ตัวชี้วัด — คุณภาพการนอน (1–10) พลังงานตอนเช้า (1–10) ชีพจรพัก เส้นรอบเอว ระดับความเครียด (1–10)', task_en:'Self-assess using 5 metrics — sleep quality (1–10), morning energy (1–10), resting heart rate, waist circumference, stress level (1–10).', tip_th:'คนส่วนใหญ่ประเมินการนอนของตัวเองสูงเกินไป และประเมินความเครียดต่ำเกินไป ประเมินอย่างซื่อสัตย์', tip_en:'Most people overestimate how well they sleep and underestimate how stressed they are. Measure honestly.', sci_th:'คุณไม่สามารถปรับปรุงสิ่งที่คุณไม่ได้วัด ข้อมูล baseline สร้างแรงจูงใจส่วนตัวตลอดโปรแกรม', sci_en:'You can\'t improve what you don\'t measure. Baseline data creates personal motivation throughout the challenge.', tag:'mindset', difficulty:1, status:'completed' },
+    { title_th:'กำหนดเวลานอน (Fix Your Sleep Window)', title_en:'Fix Your Sleep Window', task_th:'กำหนดเวลานอนและตื่นที่แน่นอน รักษาไว้แม้วันหยุด เป้าหมาย 7–8 ชั่วโมง นอนก่อน 23:00 น. งดหน้าจอ 60 นาทีก่อนนอน', task_en:'Set a fixed sleep and wake time. Stick to it even on weekends. Target 7–8 hours. Bedtime by 10:30–11pm. No screens 60 minutes before bed.', tip_th:'วางที่ชาร์จโทรศัพท์ไว้นอกห้องนอนคืนนี้', tip_en:'Put your phone charger outside the bedroom tonight.', sci_th:'การนอนหลับสม่ำเสมอควบคุม cortisol rhythm ภายใน 3–5 วัน คนส่วนใหญ่รายงานพลังงานตอนเช้าดีขึ้น 30–40%', sci_en:'Consistent sleep timing regulates cortisol rhythm. Within 3–5 days, most people report 30–40% better morning energy.', tag:'sleep', difficulty:1, status:'completed' },
+    { title_th:'โปรตีนก่อนเลย (Protein First)', title_en:'Protein First', task_th:'รับโปรตีน 1.2–1.6 กรัม/กก. น้ำหนักตัวในวันนี้ ตัวอย่าง: คน 60 กก. = 72–96 กรัม/วัน แหล่งโปรตีน: ไข่ ไก่ ปลา เต้าหู้ กรีกโยเกิร์ต ถั่ว', task_en:'Hit 1.2–1.6g of protein per kg of bodyweight today. Example: 60kg person = 72–96g/day. Sources: eggs, chicken, fish, tofu, Greek yogurt, legumes.', tip_th:'เพิ่มแหล่งโปรตีนในทุกมื้อ เริ่มที่มื้อเช้า', tip_en:'Add a protein source to every meal, starting with breakfast.', sci_th:'โปรตีนเป็นการเปลี่ยนแปลงอาหารที่มีหลักฐานสนับสนุนมากที่สุดสำหรับสุขภาพเมแทบอลิกและการรักษากล้ามเนื้อในผู้ใหญ่อายุ 30+', sci_en:'Protein is the most evidence-backed dietary change for metabolic health and muscle preservation in adults over 30.', tag:'nutrition', difficulty:1, status:'completed' },
+    { title_th:'เดินตอนเช้า (The Morning Walk)', title_en:'The Morning Walk', task_th:'เดิน 10–15 นาทีภายใน 30 นาทีหลังตื่นนอน กลางแจ้งถ้าเป็นไปได้ 5 นาทีแรกไม่ใส่หูฟัง แค่เดินและหายใจ', task_en:'Walk 10–15 minutes within 30 minutes of waking up. Outside if possible. No earphones for the first 5 minutes. Just walk and breathe.', tip_th:'การเดินตอนเช้าเป็น habit anchor ที่ง่ายที่สุดในทั้ง 21 วัน ทำให้เป็นนิสัยถาวร', tip_en:'The morning walk is the easiest habit anchor in all 21 days. Make it permanent.', sci_th:'การรับแสงในตอนเช้าตั้งนาฬิกา circadian ลด melatonin ที่เหลืออยู่ เพิ่ม serotonin และเตรียม cortisol ให้ขึ้นสูงตอนเช้า', sci_en:'Morning light exposure sets your circadian clock, suppresses residual melatonin, boosts serotonin, and primes cortisol to peak early — improving sleep at night.', tag:'movement', difficulty:1, status:'completed' },
+    { title_th:'ลดอาหารแปรรูป (Cut Ultra-Processed Foods)', title_en:'Cut Ultra-Processed Foods', task_th:'วันนี้กินแต่อาหารที่มีส่วนผสมเดียวหรือแปรรูปน้อย สิ่งที่ควรหลีกเลี่ยง: อาหารที่มีส่วนผสม >5 อย่าง ขนมขบเคี้ยว บะหมี่กึ่งสำเร็จรูป เครื่องดื่มหวาน', task_en:'Eat only single-ingredient or minimally processed foods today. Cut: anything with >5 ingredients, packaged snacks, instant noodles, sweetened drinks.', tip_th:'เปลี่ยนขนมขบเคี้ยวแปรรูป 1 อย่างเป็นถั่วและผลไม้', tip_en:'Replace one processed snack with a handful of nuts + fruit.', sci_th:'อาหารแปรรูปสูงสัมพันธ์โดยตรงกับการอักเสบ ลด microbiome diversity และเร่งการแก่ชรา — อิสระจากปริมาณแคลอรี', sci_en:'Ultra-processed foods correlate directly with inflammation, poor gut microbiome diversity, and accelerated biological aging — independent of calorie intake.', tag:'nutrition', difficulty:2, status:'completed' },
+    { title_th:'หายใจรีเซ็ตระบบประสาท (Box Breathing)', title_en:'Breathe to Reset Your Nervous System', task_th:'Box breathing 5 นาที: หายใจเข้า 4 นับ กลั้น 4 นับ หายใจออก 4 นับ กลั้น 4 นับ ทำซ้ำ ทำตอนเช้าหรือเมื่อรู้สึกเครียด', task_en:'5 minutes of box breathing: inhale 4 counts, hold 4, exhale 4, hold 4. Repeat. Do it in the morning or any time you feel stressed.', tip_th:'นี่คือเครื่องมือรีเซ็ตความเครียดประจำวันของคุณ ความสม่ำเสมอสำคัญกว่าความสมบูรณ์แบบ', tip_en:'This is your daily stress reset tool. Consistency matters more than perfection.', sci_th:'Box breathing กระตุ้น parasympathetic nervous system ลด cortisol และ adrenaline การศึกษาแสดง HRV ดีขึ้นอย่างวัดได้ภายใน 1–2 สัปดาห์', sci_en:'Box breathing activates the parasympathetic nervous system, lowering cortisol and adrenaline. Studies show measurable HRV improvement within 1–2 weeks of daily practice.', tag:'stress', difficulty:1, status:'completed' },
+    { title_th:'จานสีสันบวกสะท้อนสัปดาห์ (Colorful Plate)', title_en:'Colorful Plate + Weekly Reflection', task_th:'กินผักให้ได้ 5 สีที่แตกต่างกันในวันนี้ (ผัก ไม่ใช่ผลไม้) จากนั้นให้คะแนนตัวเองใน 5 ตัวชี้วัดจาก Day 1 อีกครั้ง โพสต์ความก้าวหน้าใน Facebook Group', task_en:'Eat 5 different colors of vegetables today (not fruit — vegetables). Then re-score your 5 metrics from Day 1. Post your reflection in the Facebook Group.', tip_th:'แต่ละสีแทนไฟโตนิวเทรียนต์และสารต้านอนุมูลอิสระที่แตกต่างกัน', tip_en:'Each color represents different phytonutrients and antioxidants. Diversity feeds the gut microbiome.', sci_th:'ความหลากหลายของอาหารหล่อเลี้ยง gut microbiome ซึ่งควบคุมการอักเสบ ภูมิคุ้มกัน และแม้แต่อารมณ์', sci_en:'Dietary diversity feeds the gut microbiome, which controls inflammation, immunity, and even mood.', tag:'nutrition', difficulty:2, status:'active' }
+  ],
+  2: [
+    { title_th:'อดอาหารสลับ 12:12 (IF 12:12)', title_en:'Introduce Intermittent Fasting 12:12', task_th:'กินอาหารภายใน 12 ชั่วโมง กินเสร็จก่อน 19:00 น. ไม่กินจนถึง 07:00 น. กาแฟดำและน้ำเปล่าได้ระหว่างช่วงอด', task_en:'Eat within a 12-hour window. Finish dinner by 7pm, don\'t eat until 7am. Black coffee and water are fine during the fasting window.', tip_th:'นี่ไม่ใช่การอดอาหารอย่างรุนแรง กินอาหารครบถ้วนภายในช่วงเวลาของคุณ', tip_en:'This is not about starving. Eat full, nutrient-dense meals within your window.', sci_th:'แม้แต่การอดอาหาร 12 ชั่วโมงก็ช่วยเพิ่ม insulin sensitivity ลด triglycerides และสนับสนุน autophagy ภายใน 1–2 สัปดาห์', sci_en:'Even a 12-hour fasting window improves insulin sensitivity, reduces triglycerides, and supports autophagy (cellular cleanup) within 1–2 weeks.', tag:'nutrition', difficulty:2, status:'active' },
+    { title_th:'ฝึกแรงต้านครั้งแรก (Resistance Training)', title_en:'First Resistance Training Session', task_th:'Bodyweight strength training 20–30 นาที: 3 รอบ — Squats x15, Push-ups x10, Lunges x10 แต่ละข้าง, Plank 30 วินาที, Hip bridges x15 ไม่ต้องใช้ยิม ไม่ต้องใช้อุปกรณ์', task_en:'20–30 minutes bodyweight strength: 3 rounds of squats x15, push-ups x10, lunges x10 each leg, plank 30 sec, hip bridges x15. No gym. No equipment needed.', tip_th:'คุณไม่ต้องยกหนักมาก คุณแค่ต้องสร้างแรงต้าน น้ำหนักตัวพอแล้ว', tip_en:'You don\'t need to lift heavy. You need to create resistance. Your own bodyweight is enough to start.', sci_th:'มวลกล้ามเนื้อเป็นตัวทำนายอายุยืนอันดับ 1 ตาม Dr. Peter Attia กล้ามเนื้อมากขึ้น = insulin sensitivity ดีขึ้น อัตราตายลดลง', sci_en:'Muscle mass is the #1 longevity predictor according to Dr. Peter Attia. Higher muscle mass = better insulin sensitivity, lower all-cause mortality.', tag:'movement', difficulty:2, status:'locked' },
+    { title_th:'ตรวจสอบน้ำ (Hydration Audit)', title_en:'Hydration Audit', task_th:'ดื่มน้ำ 2–3 ลิตรในวันนี้ เริ่มด้วย 500 มล. ทันทีหลังตื่น ถ้าเหงื่อออกมากเพิ่ม electrolytes (เกลือทะเลเล็กน้อย + มะนาวในน้ำ)', task_en:'Drink 2–3 liters of water today. Start with 500ml immediately upon waking. Add electrolytes if you sweat a lot (pinch of sea salt + squeeze of lime).', tip_th:'ติดตามว่าพลังงานตอนบ่ายดีขึ้นไหม การขาดน้ำเล็กน้อยทำให้อ่อนเพลียได้', tip_en:'Track whether your afternoon energy crash improves. Even mild dehydration causes fatigue.', sci_th:'คนไทยส่วนใหญ่ขาดน้ำเล็กน้อยแบบเรื้อรัง การขาดน้ำแม้เพียง 1–2% ส่งผลต่อสมรรถภาพสมองและร่างกาย', sci_en:'Most Thais are chronically mildly dehydrated. Even 1–2% dehydration impairs cognitive function, energy, and physical performance.', tag:'nutrition', difficulty:1, status:'locked' },
+    { title_th:'ขยายเวลาอด 14:10', title_en:'Extend Fasting to 14:10', task_th:'กินอาหารภายใน 10 ชั่วโมง เช่น 09:00–19:00 น. หรือ 08:00–18:00 น. ถ้า 16:8 ยากเกินไปให้คงที่ 14:10 — ความสม่ำเสมอสำคัญกว่าความสุดโต่ง', task_en:'Eat within a 10-hour window (e.g. 9am–7pm or 8am–6pm). If 16:8 feels too hard, stay at 14:10 — consistency beats extremity.', tip_th:'14:10 เป็น sweet spot สำหรับผู้ใหญ่ส่วนใหญ่ — ประโยชน์เมแทบอลิกที่มีความหมายโดยไม่ต้องแลกกับประสิทธิภาพ', tip_en:'14:10 is the sweet spot for most adults — meaningful metabolic benefit without the hunger or performance cost of 16:8.', sci_th:'การศึกษา Salk Institute 2019 พบว่า 14:10 ในผู้ป่วย metabolic syndrome ปรับปรุงน้ำหนัก ความดันโลหิต และคอเลสเตอรอลภายใน 12 สัปดาห์', sci_en:'A 2019 Salk Institute study showed 14:10 fasting improved weight, blood pressure, and cholesterol within 12 weeks — without changing diet quality.', tag:'nutrition', difficulty:2, status:'locked' },
+    { title_th:'Zone 2 Cardio', title_en:'Zone 2 Cardio', task_th:'Cardio ความเข้มข้นต่ำ 30 นาที ที่ยังพูดคุยได้ (เดินเร็ว วิ่งเบา ปั่นจักรยาน ว่ายน้ำ)', task_en:'30 minutes of low-intensity cardio where you can still hold a conversation (brisk walk, light jog, cycling, swimming).', tip_th:'Zone 2 สร้าง mitochondrial density — เครื่องยนต์เซลล์ที่กำหนด energy capacity และสุขภาพเมแทบอลิก', tip_en:'Zone 2 builds mitochondrial density — the cellular engines that determine your energy capacity and metabolic health.', sci_th:'Zone 2 cardio ถือว่าเป็นการลงทุนด้านอายุยืนที่คุ้มค่าที่สุดต่อชั่วโมงความพยายาม ตาม Dr. Peter Attia', sci_en:'Zone 2 cardio is considered one of the highest-leverage longevity investments per hour of effort, according to Dr. Peter Attia and Dr. Iñigo San Millán.', tag:'movement', difficulty:2, status:'locked' },
+    { title_th:'สุขภาพลำไส้ (Gut Health Introduction)', title_en:'Gut Health Introduction', task_th:'เพิ่มอาหารหมัก 1 ชนิดในวันนี้ — โยเกิร์ตธรรมชาติ กิมจิ kefir มิโซะซุป เทมเป้ พร้อมกับเพิ่มใยอาหาร: เพิ่มถั่ว ข้าวโอ๊ต หรือผักอีก 1 serving', task_en:'Add 1 fermented food today — plain yogurt, kimchi, kefir, miso soup, or tempeh. Also increase fiber — add one extra serving of legumes, oats, or vegetables.', tip_th:'อาหารหมักแนะนำแบคทีเรียที่มีประโยชน์ที่เพิ่ม microbiome diversity', tip_en:'Fermented foods introduce beneficial bacteria that increase microbiome diversity.', sci_th:'การศึกษา Stanford 2021 พบว่าการบริโภคอาหารหมักสูง 10 สัปดาห์เพิ่ม microbiome diversity และลด inflammatory markers อย่างมีนัยสำคัญ', sci_en:'A 2021 Stanford study found that just 10 weeks of high-fermented food intake significantly increased microbiome diversity and decreased inflammatory markers.', tag:'nutrition', difficulty:1, status:'locked' },
+    { title_th:'ฝึกแรงต้านครั้งที่ 2 + สะท้อนสัปดาห์', title_en:'Second Resistance Training + Week 2 Reflection', task_th:'ทำ resistance training ซ้ำจาก Day 9 เพิ่ม 1–2 reps ถ้าทำได้ แล้วสะท้อน: การนอนหลับเปรียบกับ Day 1 เป็นอย่างไร พลังงานตอน 15:00 น.?', task_en:'Repeat the resistance training from Day 9. Add 1–2 reps to each exercise if possible. Reflect: how is your sleep vs Day 1? Energy at 3pm?', tip_th:'โพสต์ความก้าวหน้าสัปดาห์ 2 ใน Facebook Group', tip_en:'Post your Week 2 progress in the Facebook Group.', sci_th:'กล้ามเนื้อกำลังปรับตัว — นี่คือจุดเริ่มต้นของการเปลี่ยนแปลงที่วัดได้', sci_en:'Your muscles are adapting — this is the beginning of measurable change.', tag:'movement', difficulty:3, status:'locked' }
+  ],
+  3: [
+    { title_th:'ความท้าทายทางสมอง (Cognitive Challenge)', title_en:'Cognitive Challenge', task_th:'เรียนรู้สิ่งใหม่ 20 นาที — อ่านบทที่ไม่ใช่นิยาย ดูสารคดีเกี่ยวกับหัวข้อที่ไม่คุ้นเคย หรือลองทักษะใหม่ ลด multitasking — ทำสิ่งเดียวอย่างน้อย 2 ชั่วโมง', task_en:'Learn something new for 20 minutes — read a non-fiction chapter, watch a documentary on an unfamiliar topic, or try a new skill. Reduce multitasking — do one thing at a time for at least 2 hours.', tip_th:'ไม่มีโทรศัพท์ขณะกิน ทำงาน หรือสนทนา', tip_en:'No phone while eating, working, or in conversation.', sci_th:'Neuroplasticity — ความสามารถของสมองในการสร้างการเชื่อมต่อใหม่ — เป็นตัวชี้วัดอายุยืน ผู้ที่มีส่วนร่วมทางสติปัญญาสูงมีอัตราการเสื่อมของสมองต่ำกว่า', sci_en:'Neuroplasticity is a core longevity marker. People with high cognitive engagement have significantly lower rates of age-related cognitive decline.', tag:'mindset', difficulty:2, status:'locked' },
+    { title_th:'ความสัมพันธ์ที่มีความหมาย (Social Connection)', title_en:'Intentional Social Connection', task_th:'มีการสนทนาที่มีความหมาย ไม่มีโทรศัพท์ กับคนที่คุณห่วงใย อย่างน้อย 20 นาที ติดต่อสมาชิก Facebook Group 1 คน การให้กำลังใจก็นับ', task_en:'Have one meaningful, phone-free conversation with someone you care about. At least 20 minutes. Also reach out to one person in the Facebook Group community.', tip_th:'การสนทนาที่มีคุณภาพลึกกว่าเป็นสิ่งที่สำคัญ ไม่ใช่จำนวนการเชื่อมต่อทางสังคม', tip_en:'The quality of conversations matters more than the quantity of social connections.', sci_th:'Harvard Study of Adult Development (85+ ปี) พบว่าคุณภาพความสัมพันธ์เป็นตัวทำนาย #1 ของการแก่อย่างมีสุขภาพดี — มากกว่าอาหาร การออกกำลังกาย หรือพันธุกรรม', sci_en:'The Harvard Study of Adult Development (85+ years) found that quality of relationships was the #1 predictor of healthy aging — more than diet, exercise, or genetics.', tag:'connection', difficulty:1, status:'locked' },
+    { title_th:'อัพเกรดการอดอาหาร (16:8 Fasting)', title_en:'Upgrade Your Fasting', task_th:'ลอง 16:8 ถ้ายังไม่ได้ทำ (กินภายใน 8 ชั่วโมง เช่น 12:00–20:00 น. หรือ 10:00–18:00 น.) ถ้า 16:8 ยากเกินไปให้คงที่ 14:10', task_en:'Try 16:8 today (eat within 8 hours, e.g. 12pm–8pm or 10am–6pm). If 16:8 feels too hard, stay at 14:10 — consistency beats extremity.', tip_th:'สะท้อน: ความสัมพันธ์ของคุณกับอาหารและความหิวเปลี่ยนไปอย่างไรตั้งแต่ Day 1?', tip_en:'Reflect: How has your relationship with food and hunger changed since Day 1?', sci_th:'การฝึกขณะอดอาหารช่วยเพิ่มการเผาผลาญไขมันและการตอบสนอง growth hormone', sci_en:'Fasted training improves fat oxidation and growth hormone response.', tag:'nutrition', difficulty:3, status:'locked' },
+    { title_th:'ลดตัวกระตุ้นการอักเสบ (Reduce Inflammation)', title_en:'Reduce Inflammatory Inputs', task_th:'ตรวจสอบชีวิตหาแหล่งการอักเสบที่ซ่อน: การนอนน้อย ความเครียดเรื้อรัง น้ำมันพืชแปรรูป แอลกอฮอล์ ช่วงนั่งนิ่งนาน >90 นาที เลือก 1 อย่างและลดหรือกำจัดวันนี้', task_en:'Audit your life for hidden inflammation sources: sleep debt, chronic stress, processed vegetable oils, alcohol, sedentary periods >90 minutes. Pick one and eliminate or reduce it today.', tip_th:'น้ำมันพืชแปรรูป (ดอกทานตะวัน ถั่วเหลือง ข้าวโพด) พบบ่อยในการทำอาหารร้านอาหารไทย', tip_en:'Processed vegetable oils (sunflower, soybean, corn) are common in Thai restaurant cooking.', sci_th:'การอักเสบเรื้อรังเป็นกลไกพื้นฐานของโรคที่เกี่ยวข้องกับอายุเกือบทุกชนิด', sci_en:'Chronic inflammation is the underlying mechanism in almost every age-related disease.', tag:'stress', difficulty:2, status:'locked' },
+    { title_th:'ธรรมชาติและแสงแดด (Nature & Sunlight)', title_en:'Nature and Sunlight', task_th:'ใช้เวลาอย่างน้อย 20 นาทีกลางแจ้งในแสงธรรมชาติ (ไม่ผ่านกระจก) รวมกับ: ประชุมขณะเดิน อาหารกลางวันกลางแจ้ง หรือเดินหลังอาหารเย็น', task_en:'Spend at least 20 minutes outside in natural light today (not through glass). Combine with: a walking meeting, outdoor lunch, or post-dinner walk.', tip_th:'โบนัส: เดินเท้าเปล่าบนหญ้าหรือพื้นธรรมชาติ 5 นาที', tip_en:'Bonus: Go barefoot on grass or natural ground for 5 minutes.', sci_th:'คนไทยในเมืองส่วนใหญ่ขาด Vitamin D อย่างเรื้อรังทั้งที่อยู่ในประเทศที่มีแสงแดดมาก แสงแดดยังเพิ่ม serotonin และ dopamine', sci_en:'Most urban Thais are chronically Vitamin D deficient despite living in a sunny country. Sunlight also increases serotonin and dopamine naturally.', tag:'mindset', difficulty:1, status:'locked' },
+    { title_th:'วันโปรโตคอลเต็ม (Full Protocol Day)', title_en:'Third Resistance Training + Full Protocol Day', task_th:'ทำ resistance training พร้อมกับ: เดินตอนเช้า เป้าหมายโปรตีน 14:10 หรือ 16:8 box breathing ผัก 5 สี นี่คือ "วันโปรโตคอลเต็ม" สัมผัสประสบการณ์ว่า baseline หลังโปรแกรมรู้สึกอย่างไร', task_en:'Complete resistance training plus: morning walk, protein target, 14:10 or 16:8 fasting, box breathing, 5-color vegetables. This is your "full protocol day" — experiencing your post-challenge baseline.', tip_th:'ไม่จำเป็นต้องสมบูรณ์แบบทุกวัน แต่นี่คือทิศทาง', tip_en:'It doesn\'t have to be perfect every day — but this is the direction.', sci_th:'การซ้อน habits ทำให้เกิดผลร่วมกัน — ทั้งหมดมากกว่าผลรวมของส่วนต่างๆ', sci_en:'Habit stacking creates compound effects — the whole is greater than the sum of its parts.', tag:'movement', difficulty:3, status:'locked' },
+    { title_th:'การประเมินครั้งสุดท้าย (Final Assessment)', title_en:'Final Assessment + Your Personal Longevity Roadmap', task_th:'ให้คะแนนตัวเองใน 5 ตัวชี้วัดจาก Day 1 อีกครั้ง แชร์ผล Day 1 vs Day 21 ใน Facebook Group ออกแบบ habit stack ส่วนตัว: นิสัย 3–5 อย่างที่จะรักษาต่อ', task_en:'Re-score all 5 metrics from Day 1. Share your Day 1 vs Day 21 results in the Facebook Group. Design your personal post-challenge habit stack: which 3–5 habits will you commit to continuing?', tip_th:'ช่วงเวลาทางอารมณ์หลังเสร็จสิ้นนั้นสั้น — ตัดสินใจ 3 นิสัยที่จะรักษาต่อ ตอนนี้เลย', tip_en:'The emotional window after completion is narrow — decide your 3 habits to keep, right now.', sci_th:'ข้อมูล before/after ปิดลูปเรื่องราว และเป็นเนื้อหาที่แชร์มากที่สุดในโปรแกรมทั้งหมด', sci_en:'Before/after data closes the narrative loop and is the most shared content in the entire programme.', tag:'mindset', difficulty:2, status:'locked' }
+  ]
+};
+
+const zoomSessions = [
+  { week:'สัปดาห์ 1', week_en:'Week 1', num:'Session 1', topic_th:'Longevity คืออะไร: นิยามทางคลินิกของ VitalLife', topic_en:'What is Longevity: VitalLife\'s Clinical Definition', pillar:'mindset', pillar_en:'Mindset' },
+  { week:'สัปดาห์ 1', week_en:'Week 1', num:'Session 2', topic_th:'วิทยาศาสตร์การนอนหลับ: แก้การนอนใน 7 วัน', topic_en:'Sleep Science: Fix Your Sleep in 7 Days', pillar:'sleep', pillar_en:'Sleep & Stress' },
+  { week:'สัปดาห์ 2', week_en:'Week 2', num:'Session 3', topic_th:'โภชนาการ & สุขภาพลำไส้', topic_en:'Nutrition & Gut Health: What to Actually Eat for Longevity', pillar:'nutrition', pillar_en:'Nutrition' },
+  { week:'สัปดาห์ 2', week_en:'Week 2', num:'Session 4', topic_th:'ยาการออกกำลังกาย: ทำไมกล้ามเนื้อสำคัญกว่า Cardio', topic_en:'Movement Medicine: Why Strength Is More Important Than Cardio', pillar:'movement', pillar_en:'Activity' },
+  { week:'สัปดาห์ 3', week_en:'Week 3', num:'Session 5', topic_th:'อายุยืนทางสมอง: เสาหลักที่ถูกลืม', topic_en:'Cognitive Longevity: The Missing Pillar', pillar:'mindset', pillar_en:'Connection' },
+  { week:'สัปดาห์ 3', week_en:'Week 3', num:'Session 6', topic_th:'เกิน Day 21: Roadmap อายุยืนส่วนตัวของคุณ', topic_en:'Beyond Day 21: Your Personal Longevity Roadmap', pillar:'mindset', pillar_en:'All Pillars' }
+];
+
+const currentDay = 7; // Demo: user is on Day 7
+
+function tagClass(t) {
+  const map = { sleep:'sleep', nutrition:'nutrition', movement:'movement', stress:'stress', connection:'connection', mindset:'mindset' };
+  return 'tag-' + (map[t] || 'mindset');
+}
+function tagLabel(t) {
+  const map = { sleep:'Sleep', nutrition:'Nutrition', movement:'Movement', stress:'Stress', connection:'Connection', mindset:'Mindset' };
+  return map[t] || t;
+}
+function stars(n) {
+  return [1,2,3].map(i => `<span class="star ${i<=n?'filled':'empty'}">${i<=n?'★':'☆'}</span>`).join('');
+}
+
+function renderMissions() {
+  [1,2,3].forEach(w => {
+    const grid = document.getElementById('missions-w' + w);
+    if (!grid) return;
+    grid.innerHTML = missions[w].map((m, i) => {
+      const dayNum = (w-1)*7 + i + 1;
+      let status = dayNum < currentDay ? 'completed' : dayNum === currentDay ? 'active' : 'locked';
+      return `
+      <div class="mission-card ${status}">
+        ${status === 'completed' ? `<div class="mission-pts">+50 pts</div>` : ''}
+        <div class="mission-card-top">
+          <span class="mission-day-badge">Day ${dayNum}</span>
+          <span class="mission-status">${status === 'completed' ? '✅' : status === 'active' ? '▶' : '🔒'}</span>
+        </div>
+        <div class="mission-title">${m.title_en}</div>
+        <div class="mission-task">${m.task_en}</div>
+        <div class="mission-meta">
+          <div class="stars">${stars(m.difficulty)}</div>
+          <span class="tag ${tagClass(m.tag)}">${tagLabel(m.tag)}</span>
+        </div>
+        <details class="mission-detail doctor-tip">
+          <summary>💚 Doctor Tip</summary>
+          <div class="mission-detail-body">${m.tip_en}</div>
+        </details>
+        <details class="mission-detail science">
+          <summary>🔬 Science</summary>
+          <div class="mission-detail-body">${m.sci_en}</div>
+        </details>
+        ${status === 'active' ? `<button class="btn btn-primary btn-sm" style="margin-top:4px;" onclick="openModal(${dayNum}, '${m.title_en.replace(/'/g,"\\'")}')">📸 Upload Proof</button>` : ''}
+      </div>`;
+    }).join('');
+  });
+}
+
+function renderZoom() {
+  const grid = document.getElementById('zoom-cards');
+  if (!grid) return;
+  grid.innerHTML = zoomSessions.map(s => `
+    <div class="zoom-card">
+      <div class="zoom-session-num">${s.num}</div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span class="badge badge-gray">${s.week_en}</span>
+        <span class="tag ${tagClass(s.pillar)}">${s.pillar_en}</span>
+      </div>
+      <div class="zoom-topic">${s.topic_en}</div>
+      <div class="zoom-format">📹 45 min · Live Zoom + Q&A · Recorded replay</div>
+      <button class="btn btn-ghost btn-sm">📅 Add to Calendar</button>
+    </div>`).join('');
+}
+
+/* ---- Week Switcher ---- */
+let activeWeek = 1;
+function switchWeek(w) {
+  [1,2,3].forEach(n => {
+    const tab = document.getElementById('week-' + n);
+    const prog = document.getElementById('prog-w' + n);
+    if (tab) tab.classList.toggle('active', n === w);
+    if (prog) {
+      prog.style.background = n === w ? 'var(--gold)' : 'transparent';
+      prog.querySelector('div:last-child').style.color = n === w ? 'white' : 'rgba(255,255,255,0.7)';
+      prog.querySelector('div:first-child').style.color = n === w ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.5)';
+    }
+  });
+  activeWeek = w;
+}
+
+/* ---- Upload Modal ---- */
+function openModal(day, title) {
+  document.getElementById('modal-day-badge').textContent = 'Day ' + day;
+  document.getElementById('modal-mission-title').textContent = title;
+  document.getElementById('upload-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+document.getElementById('modal-close')?.addEventListener('click', closeModal);
+document.getElementById('upload-modal')?.addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+function closeModal() {
+  document.getElementById('upload-modal').classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('upload-preview').style.display = 'none';
+  document.getElementById('file-input').value = '';
+  document.getElementById('mission-note').value = '';
+  document.getElementById('char-count').textContent = '0/140';
+}
+
+/* File input */
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('file-input');
+dropzone?.addEventListener('click', () => fileInput.click());
+dropzone?.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+dropzone?.addEventListener('drop', e => { e.preventDefault(); dropzone.classList.remove('drag-over'); handleFile(e.dataTransfer.files[0]); });
+fileInput?.addEventListener('change', e => handleFile(e.target.files[0]));
+function handleFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('preview-img').src = e.target.result;
+    document.getElementById('upload-preview').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+/* Char count */
+document.getElementById('mission-note')?.addEventListener('input', function() {
+  document.getElementById('char-count').textContent = this.value.length + '/140';
+});
+
+/* Submit */
+document.getElementById('submit-mission')?.addEventListener('click', () => {
+  const toast = document.getElementById('success-toast');
+  closeModal();
+  launchConfetti();
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 3000);
+});
+
+renderMissions();
+renderZoom();
+</script>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitalLife 21-Day Challenge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <img src="assets/images/logo.svg" alt="VitalLife Logo">
+    </a>
+    <ul class="navbar-links">
+      <li><a href="program.html">Program</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="register.html" class="btn btn-primary btn-sm">Register Free</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="program.html">21-Day Program</a>
+  <a href="about.html">About the Program</a>
+  <a href="index.html#faq">FAQ</a>
+  <a href="register.html" class="btn btn-primary btn-block">Register Free</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="section-lg" style="background: linear-gradient(160deg, #F7F2E8 0%, #F0EBE0 100%); overflow: hidden;">
+  <div class="container">
+    <div class="hero-grid" style="display:grid; grid-template-columns:1fr; gap:40px; align-items:center;">
+      <!-- Left: Copy -->
+      <div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
+          <span class="trust-pill animate-fade-up-1">
+            <span class="dot"></span>
+            Doctor-Designed
+          </span>
+          <span class="trust-pill animate-fade-up-1">100% Free</span>
+        </div>
+        <h1 class="display animate-fade-up-2" style="margin-bottom:16px;">
+          21 Days.<br>
+          <span style="color:var(--gold);">Change Your Habits.</span><br>
+          Live Longer.
+        </h1>
+        <p class="animate-fade-up-3" style="font-size:1.05rem; max-width:480px; margin-bottom:28px;">
+          A 21-day longevity programme by VitalLife, grounded in lifestyle medicine. Daily actionable habits — no equipment or supplements required.
+        </p>
+        <!-- Countdown -->
+        <div class="animate-fade-up-3" style="margin-bottom:24px;">
+          <p style="font-size:0.8rem; font-weight:600; color:var(--text-2); margin-bottom:10px;">Next cohort starts in:</p>
+          <div class="countdown" id="countdown">
+            <div class="countdown-unit">
+              <span class="countdown-num" data-countdown-d>00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-countdown-h>00</span>
+              <span class="countdown-label">Hrs</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-countdown-m>00</span>
+              <span class="countdown-label">Min</span>
+            </div>
+            <span class="countdown-sep">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-countdown-s>00</span>
+              <span class="countdown-label">Sec</span>
+            </div>
+          </div>
+        </div>
+        <div class="animate-fade-up-4" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <a href="register.html" class="btn btn-primary btn-lg">Start Your 21 Days Free →</a>
+          <a href="dashboard.html" class="btn btn-secondary btn-lg" style="display:inline-flex; align-items:center; gap:8px;">
+            <i data-lucide="play-circle" style="width:18px;height:18px;"></i> Try Demo
+          </a>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-3); margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+          <span style="display:flex; align-items:center; gap:4px;"><i data-lucide="credit-card" style="width:13px;height:13px;"></i> No credit card</span>
+          <span style="display:flex; align-items:center; gap:4px;"><i data-lucide="dumbbell" style="width:13px;height:13px;"></i> No equipment</span>
+          <span style="display:flex; align-items:center; gap:4px;"><i data-lucide="clock" style="width:13px;height:13px;"></i> 15 min/day</span>
+        </p>
+      </div>
+      <!-- Right: Dark card -->
+      <div class="animate-fade-up-3">
+        <div class="card-dark" style="max-width:360px; margin:0 auto;">
+          <div class="dark-card-label">Your Journey</div>
+          <div class="dark-card-title">21</div>
+          <div class="dark-card-sub">Days of Transformation</div>
+          <div class="dark-card-divider"></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:0.75rem; color:rgba(255,255,255,0.5);">Week 1 — Reset</span>
+            <span style="font-size:0.75rem; color:rgba(255,255,255,0.5);">Week 3 — Lock In</span>
+          </div>
+          <div class="progress-bar" style="margin-bottom:16px;">
+            <div class="progress-bar-fill" style="width:38%;"></div>
+          </div>
+          <div class="dark-card-metric-row">
+            <div class="metric-chip">
+              <i data-lucide="moon" style="width:14px;height:14px;" class="metric-chip-icon"></i>
+              <span class="metric-chip-val">Sleep</span>
+            </div>
+            <div class="metric-chip">
+              <i data-lucide="leaf" style="width:14px;height:14px;" class="metric-chip-icon"></i>
+              <span class="metric-chip-val">Nutrition</span>
+            </div>
+            <div class="metric-chip">
+              <i data-lucide="activity" style="width:14px;height:14px;" class="metric-chip-icon"></i>
+              <span class="metric-chip-val">Movement</span>
+            </div>
+          </div>
+          <div class="dark-card-divider"></div>
+          <div style="display:flex; gap:12px; justify-content:space-around; text-align:center;">
+            <div><div style="color:var(--gold);font-weight:600;font-size:1.1rem;">6</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.5);">Zoom Sessions</div></div>
+            <div><div style="color:var(--gold);font-weight:600;font-size:1.1rem;">21</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.5);">Missions</div></div>
+            <div><div style="color:var(--gold);font-weight:600;font-size:1.1rem;">฿0</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.5);">Cost</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media (min-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr 1fr !important; }
+}
+</style>
+
+<!-- ========== SOCIAL PROOF STRIP ========== -->
+<section class="section-sm" style="background:white; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="stats-strip reveal">
+      <div class="stat-item">
+        <span class="stat-num" data-count="5000" data-suffix="+">0</span>
+        <span class="stat-label">Total Participants</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">21</span>
+        <span class="stat-label">Daily Missions</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Doctor Zoom Sessions</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Free</span>
+        <span class="stat-label">100% No Cost</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROGRAMME SNAPSHOT ========== -->
+<section class="section" id="program">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Programme Structure</span>
+      <h2 class="section-title">3 Weeks. Real Change.</h2>
+      <p class="section-desc">Each week has a clear theme and goal, building sustainable habits step by step.</p>
+    </div>
+    <div class="grid-3">
+      <div class="week-card reveal reveal-delay-1">
+        <div class="week-number">Week 1 — Days 1–7</div>
+        <div class="week-title">Reset</div>
+        <div class="week-theme">Sleep · Nutrition · Circadian</div>
+        <div class="week-tags">
+          <span class="tag tag-sleep" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="moon" style="width:11px;height:11px;"></i> Sleep
+          </span>
+          <span class="tag tag-nutrition" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="leaf" style="width:11px;height:11px;"></i> Nutrition
+          </span>
+          <span class="tag tag-movement" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="footprints" style="width:11px;height:11px;"></i> Morning Walk
+          </span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-2); margin:8px 0 0;">Stabilise your biological baseline. Most feel better within 5–7 days.</p>
+      </div>
+      <div class="week-card reveal reveal-delay-2">
+        <div class="week-number">Week 2 — Days 8–14</div>
+        <div class="week-title">Build</div>
+        <div class="week-theme">Metabolism · Strength · Fasting</div>
+        <div class="week-tags">
+          <span class="tag tag-movement" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="dumbbell" style="width:11px;height:11px;"></i> Strength
+          </span>
+          <span class="tag tag-nutrition" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="timer" style="width:11px;height:11px;"></i> Fasting
+          </span>
+          <span class="tag tag-sleep" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="heart-pulse" style="width:11px;height:11px;"></i> Zone 2 Cardio
+          </span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-2); margin:8px 0 0;">Improve insulin sensitivity and build muscle — the #1 longevity biomarker.</p>
+      </div>
+      <div class="week-card reveal reveal-delay-3">
+        <div class="week-number">Week 3 — Days 15–21</div>
+        <div class="week-title">Lock In</div>
+        <div class="week-theme">Cognition · Connection · Sustainability</div>
+        <div class="week-tags">
+          <span class="tag tag-mindset" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="brain" style="width:11px;height:11px;"></i> Mindset
+          </span>
+          <span class="tag tag-connection" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="users" style="width:11px;height:11px;"></i> Connection
+          </span>
+          <span class="tag tag-stress" style="display:inline-flex;align-items:center;gap:5px;">
+            <i data-lucide="wind" style="width:11px;height:11px;"></i> Stress
+          </span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-2); margin:8px 0 0;">Add cognitive resilience and design your personal longevity roadmap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Simpler Than You Think — 3 Steps</h2>
+    </div>
+    <div class="steps-row reveal">
+      <div class="step-item">
+        <div class="step-num">①</div>
+        <div class="step-label">Register</div>
+        <div class="step-sub">2 min · Free</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">②</div>
+        <div class="step-label">Daily Mission</div>
+        <div class="step-sub">15 min/day</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">③</div>
+        <div class="step-label">Track & Win</div>
+        <div class="step-sub">Points + Real Prizes</div>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center; margin-top:36px;">
+      <a href="register.html" class="btn btn-primary btn-lg">Start Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHO THIS IS FOR ========== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Who This Is For</span>
+      <h2 class="section-title">This Programme Is For You</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card card-hover reveal reveal-delay-1" style="text-align:center;">
+        <div style="width:56px;height:56px;background:var(--mindset-bg);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+          <i data-lucide="briefcase" style="width:26px;height:26px;color:var(--mindset);"></i>
+        </div>
+        <h3>Busy Professionals</h3>
+        <p style="font-size:0.85rem; margin-top:6px;">Designed to fit in just 15 minutes a day — no gym required.</p>
+      </div>
+      <div class="card card-hover reveal reveal-delay-2" style="text-align:center;">
+        <div style="width:56px;height:56px;background:var(--gold-light);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+          <i data-lucide="heart" style="width:26px;height:26px;color:var(--gold);"></i>
+        </div>
+        <h3>Adults 35+</h3>
+        <p style="font-size:0.85rem; margin-top:6px;">The science is clear — simple changes have the biggest impact at this stage of life.</p>
+      </div>
+      <div class="card card-hover reveal reveal-delay-3" style="text-align:center;">
+        <div style="width:56px;height:56px;background:var(--nutrition-bg);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+          <i data-lucide="sprout" style="width:26px;height:26px;color:var(--nutrition);"></i>
+        </div>
+        <h3>Health Beginners</h3>
+        <p style="font-size:0.85rem; margin-top:6px;">No experience needed. Missions are designed for success from Day 1.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6 PILLARS ========== -->
+<section class="section" style="background:white;" id="pillars">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">The Science</span>
+      <h2 class="section-title">6 Pillars of Lifestyle Medicine</h2>
+      <p class="section-desc">The programme covers every evidence-backed dimension of health.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;" class="reveal pillar-card-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:var(--sleep-bg);">
+          <i data-lucide="moon" style="width:22px;height:22px;color:var(--sleep);"></i>
+        </div>
+        <h4>Sleep & Recovery</h4>
+        <p>Regulate cortisol and circadian rhythm</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:var(--nutrition-bg);">
+          <i data-lucide="leaf" style="width:22px;height:22px;color:var(--nutrition);"></i>
+        </div>
+        <h4>Nutrition</h4>
+        <p>Protein, anti-inflammatory eating, gut health</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:var(--movement-bg);">
+          <i data-lucide="activity" style="width:22px;height:22px;color:var(--movement);"></i>
+        </div>
+        <h4>Physical Activity</h4>
+        <p>Strength training, Zone 2 cardio, daily movement</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:var(--stress-bg);">
+          <i data-lucide="wind" style="width:22px;height:22px;color:var(--stress);"></i>
+        </div>
+        <h4>Stress Management</h4>
+        <p>Box breathing, improve HRV, reduce cortisol</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:var(--connection-bg);">
+          <i data-lucide="users" style="width:22px;height:22px;color:var(--connection);"></i>
+        </div>
+        <h4>Social Connection</h4>
+        <p>The strongest longevity predictor in Harvard's 85-year study</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:var(--mindset-bg);">
+          <i data-lucide="brain" style="width:22px;height:22px;color:var(--mindset);"></i>
+        </div>
+        <h4>Mindset & Cognitive Health</h4>
+        <p>Neuroplasticity, learning, cognitive resilience</p>
+      </div>
+    </div>
+    <style>@media(min-width:640px){.pillar-card-grid{grid-template-columns:repeat(3,1fr)!important;}}</style>
+  </div>
+</section>
+
+<!-- ========== DOCTOR PROFILE ========== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Medical Team</span>
+      <h2 class="section-title">Doctor-Led by VitalLife</h2>
+    </div>
+    <div class="card-dark reveal" style="max-width:640px; margin:0 auto;">
+      <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+        <div class="avatar avatar-xl" style="background:rgba(201,168,76,0.2);">
+          <i data-lucide="stethoscope" style="width:32px;height:32px;color:var(--gold);"></i>
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <div class="badge badge-gold" style="margin-bottom:10px;">VitalLife Medical Team</div>
+          <h3 style="color:white; margin-bottom:4px;">Lifestyle Medicine Specialists</h3>
+          <p style="font-size:0.82rem; color:rgba(255,255,255,0.6); margin-bottom:14px;">VitalLife · Longevity Medicine Experts</p>
+          <blockquote style="border-left:3px solid var(--gold); padding-left:14px; color:rgba(255,255,255,0.8); font-style:italic; font-size:0.875rem;">
+            'You don't need to lift heavy. You need to create resistance. Your own bodyweight is enough to start.'
+          </blockquote>
+        </div>
+      </div>
+      <div class="dark-card-divider"></div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <span class="metric-chip">
+          <i data-lucide="check-circle" style="width:14px;height:14px;"></i>
+          Lifestyle Medicine Certified
+        </span>
+        <span class="metric-chip">
+          <i data-lucide="hospital" style="width:14px;height:14px;"></i>
+          VitalLife Medical Center
+        </span>
+        <span class="metric-chip">
+          <i data-lucide="users" style="width:14px;height:14px;"></i>
+          500+ Patients
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label">Participant Stories</span>
+      <h2 class="section-title">They Changed. You Can Too.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:var(--gold-hover);background:var(--gold-light);">W</div>
+        <p class="testimonial-quote">
+          'I thought I already slept well — until Day 1 when I scored myself honestly. Within 2 weeks my morning energy was noticeably better.'
+        </p>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <div class="testimonial-name">Wichuda S.</div>
+            <div class="testimonial-sub">Bangkok · Executive</div>
+          </div>
+          <span class="tag tag-sleep">40% Better Sleep</span>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:var(--gold-hover);background:var(--gold-light);">P</div>
+        <p class="testimonial-quote">
+          'The bodyweight training actually works. I never thought I could do it without a gym — but I did.'
+        </p>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <div class="testimonial-name">Prathan K.</div>
+            <div class="testimonial-sub">Chiang Mai · Teacher</div>
+          </div>
+          <span class="tag tag-movement">21-Day Completer</span>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:var(--gold-hover);background:var(--gold-light);">N</div>
+        <p class="testimonial-quote">
+          'The Zoom with the doctor is nothing like watching YouTube. The doctor knew the programme and answered my questions directly.'
+        </p>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <div class="testimonial-name">Narong T.</div>
+            <div class="testimonial-sub">Bangkok · Entrepreneur</div>
+          </div>
+          <span class="tag tag-mindset">Life-Changing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REWARDS ========== -->
+<section class="section" id="rewards" style="background:linear-gradient(135deg, #1A2E3B 0%, #243B4D 100%);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label" style="color:var(--gold);">Rewards Programme</span>
+      <h2 class="section-title" style="color:white;">Complete the Challenge. Earn Real Prizes.</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,0.6);">Finish ≥ 14 of 21 missions to unlock your reward. Top performers receive special recognition.</p>
+    </div>
+
+    <!-- Total value callout -->
+    <div class="reveal" style="text-align:center; margin-bottom:40px;">
+      <div style="display:inline-block; background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.35); border-radius:16px; padding:24px 48px;">
+        <div style="font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:6px;">Total Prize Pool Value</div>
+        <div style="font-size:3rem; font-weight:700; color:var(--gold); line-height:1;">฿10,820</div>
+        <div style="font-size:0.85rem; color:rgba(255,255,255,0.5); margin-top:4px;">worth of health rewards · 100% free</div>
+      </div>
+    </div>
+
+    <!-- Qualifier bar -->
+    <div class="reveal" style="max-width:540px; margin:0 auto 40px; background:rgba(255,255,255,0.06); border-radius:12px; padding:16px 20px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <span style="font-size:0.8rem; font-weight:600; color:rgba(255,255,255,0.7);">Qualification threshold</span>
+        <span style="font-size:0.8rem; font-weight:600; color:var(--gold);">14 / 21 missions</span>
+      </div>
+      <div class="progress-bar" style="height:8px;">
+        <div class="progress-bar-fill" style="width:67%;"></div>
+      </div>
+      <p style="font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:6px;">Complete at least 14 daily missions to qualify for one prize of your choice.</p>
+    </div>
+
+    <!-- Reward cards -->
+    <div class="grid-3 reveal">
+
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(201,168,76,0.3); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; transition:all 0.2s ease;" onmouseover="this.style.background='rgba(201,168,76,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+        <div style="width:44px;height:44px;background:rgba(201,168,76,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="pill" style="width:22px;height:22px;color:var(--gold);"></i>
+        </div>
+        <div style="font-weight:700; font-size:0.95rem; color:white;">Micronutrient Package</div>
+        <div style="font-size:0.85rem; font-weight:600; color:var(--gold);">Value: ฿2,520 (10% off)</div>
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin:0;">Essential vitamins and minerals curated for optimal longevity health.</p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; transition:all 0.2s ease;" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+        <div style="width:44px;height:44px;background:rgba(99,102,241,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="stethoscope" style="width:22px;height:22px;color:#818CF8;"></i>
+        </div>
+        <div style="font-weight:700; font-size:0.95rem; color:white;">Health Checkup Consultation</div>
+        <div style="font-size:0.85rem; font-weight:600; color:#818CF8;">Value: ฿2,600</div>
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin:0;">One free private consultation with a VitalLife doctor.</p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(16,185,129,0.3); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; transition:all 0.2s ease;" onmouseover="this.style.background='rgba(16,185,129,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+        <div style="width:44px;height:44px;background:rgba(16,185,129,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="microscope" style="width:22px;height:22px;color:#34D399;"></i>
+        </div>
+        <div style="font-weight:700; font-size:0.95rem; color:white;">DNA All Health Test</div>
+        <div style="font-size:0.85rem; font-weight:600; color:#34D399;">Value: ฿2,700 (10% off)</div>
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin:0;">DNA analysis for a personalised health and longevity blueprint.</p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(201,168,76,0.2); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; transition:all 0.2s ease;" onmouseover="this.style.background='rgba(201,168,76,0.08)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+        <div style="width:44px;height:44px;background:rgba(201,168,76,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="trophy" style="width:22px;height:22px;color:var(--gold);"></i>
+        </div>
+        <div style="font-weight:700; font-size:0.95rem; color:white;">Longevity Award Blog Feature</div>
+        <div style="font-size:0.85rem; font-weight:600; color:var(--gold);">Public Recognition</div>
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin:0;">Your transformation story featured on the VitalLife Blog.</p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; transition:all 0.2s ease;" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+        <div style="width:44px;height:44px;background:rgba(236,72,153,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="award" style="width:22px;height:22px;color:#F472B6;"></i>
+        </div>
+        <div style="font-weight:700; font-size:0.95rem; color:white;">Digital Certificate + Badge</div>
+        <div style="font-size:0.85rem; font-weight:600; color:#F472B6;">Shareable on LinkedIn</div>
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin:0;">Official digital certificate and social badge to share your achievement.</p>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; transition:all 0.2s ease;" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">
+        <div style="width:44px;height:44px;background:rgba(59,130,246,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="users-2" style="width:22px;height:22px;color:#60A5FA;"></i>
+        </div>
+        <div style="font-weight:700; font-size:0.95rem; color:white;">Vitality Circle Access</div>
+        <div style="font-size:0.85rem; font-weight:600; color:#60A5FA;">Alumni Community</div>
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin:0;">Exclusive VitalLife alumni network for challenge completers.</p>
+      </div>
+
+    </div>
+    <p class="text-center text-sm reveal" style="color:rgba(255,255,255,0.35); margin-top:24px;">*One reward per qualifying participant (≥14/21 missions completed).</p>
+  </div>
+</section>
+
+<!-- ========== PARTNER LOGOS ========== -->
+<section class="section-sm" style="background:white;">
+  <div class="container">
+    <p class="text-center text-sm text-muted reveal" style="margin-bottom:20px;">Corporate & University Partners</p>
+    <div class="partner-strip reveal">
+      <div class="partner-logo">VITALLIFE</div>
+      <div class="partner-logo">PARTNER CO.</div>
+      <div class="partner-logo">UNIVERSITY</div>
+      <div class="partner-logo">CORP. GROUP</div>
+      <div class="partner-logo">WELLNESS ORG</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section" id="faq">
+  <div class="container" style="max-width:720px; margin:0 auto;">
+    <div class="section-header center reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Have Questions? We've Got Answers.</h2>
+    </div>
+    <div class="reveal">
+      <details class="faq-item">
+        <summary>Is it really free? Are there hidden costs?</summary>
+        <div class="faq-body">Yes, completely free. No credit card, no hidden subscription, no equipment or supplements to buy. This programme is part of VitalLife's mission to make longevity science accessible to everyone.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How much time does it take each day?</summary>
+        <div class="faq-body">About 15 minutes a day. Missions are designed to be realistic for working people. Some days it's as simple as a small habit change, like drinking water immediately upon waking.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need equipment or supplements?</summary>
+        <div class="faq-body">Not at all. Exercise missions use bodyweight only — doable at home, in the office, or anywhere. No mission requires you to buy supplements.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Is it safe for people with chronic conditions?</summary>
+        <div class="faq-body">This programme is designed for healthy adults. If you have a chronic condition, please consult your physician first. VitalLife doctors are happy to answer your specific questions during Zoom Sessions.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What if I miss a day?</summary>
+        <div class="faq-body">No problem at all — we don't judge. Every Sunday has a 'Catch-Up Day' where you can complete missed missions for partial credit. You need ≥14/21 days to qualify for rewards.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How will my data be used?</summary>
+        <div class="faq-body">Your data is used to personalise your programme experience and generate your personal Before vs After report. We never share your data with third parties.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINAL CTA ========== -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <span class="badge badge-gold" style="margin-bottom:12px;">Next Cohort Starting Soon</span>
+      <h2 style="color:white; margin-bottom:12px;">Ready to Start Your 21 Days?</h2>
+      <p style="color:rgba(255,255,255,0.7); margin-bottom:8px;">Join thousands already building longevity habits.</p>
+      <div style="display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; margin-bottom:28px;">
+        <span style="color:rgba(255,255,255,0.5); font-size:0.82rem; display:flex; align-items:center; gap:5px;">
+          <i data-lucide="credit-card" style="width:14px;height:14px;"></i> No credit card
+        </span>
+        <span style="color:rgba(255,255,255,0.5); font-size:0.82rem; display:flex; align-items:center; gap:5px;">
+          <i data-lucide="dumbbell" style="width:14px;height:14px;"></i> No equipment
+        </span>
+        <span style="color:rgba(255,255,255,0.5); font-size:0.82rem; display:flex; align-items:center; gap:5px;">
+          <i data-lucide="clock" style="width:14px;height:14px;"></i> 15 min/day
+        </span>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="register.html" class="btn btn-primary btn-lg">Register Free →</a>
+        <a href="dashboard.html" class="btn btn-dark btn-lg" style="display:inline-flex;align-items:center;gap:8px;">
+          <i data-lucide="play-circle" style="width:18px;height:18px;"></i> Try Demo Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.svg" alt="VitalLife">
+        <p>The 21-Day Challenge by VitalLife — grounded in lifestyle medicine for everyone.</p>
+        <div class="footer-social" style="margin-top:16px;">
+          <a href="#" title="Facebook"><i data-lucide="facebook" style="width:16px;height:16px;"></i></a>
+          <a href="#" title="Instagram"><i data-lucide="instagram" style="width:16px;height:16px;"></i></a>
+          <a href="#" title="Music"><i data-lucide="music-2" style="width:16px;height:16px;"></i></a>
+          <a href="#" title="Line"><i data-lucide="message-circle" style="width:16px;height:16px;"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Programme</h4>
+        <ul>
+          <li><a href="program.html">21-Day Missions</a></li>
+          <li><a href="about.html">About the Programme</a></li>
+          <li><a href="index.html#rewards">Rewards</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Facebook Group</a></li>
+          <li><a href="#">Line@ VitalLife</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 VitalLife. All rights reserved.</p>
+      <p>Doctor-Designed · 100% Free · Build Longevity Habits</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
